@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="mono">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakım Modu — XENOX SOFTWARE</title>
+    <meta name="description" content="XENOX SOFTWARE şu anda planlı bakımda. Kısa süre sonra tekrar aktif olacak.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#050506">
+    <link rel="icon" type="image/png" href="logo-mark.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fx.css">
+    <link rel="stylesheet" href="glowup.css">
+    <style>
+        :root { --font-display:'Montserrat',sans-serif; --font-body:'Inter',sans-serif; }
+        html[data-theme="mono"] {
+            --page-bg:#050506; --text:#f7f7f8; --muted:rgba(247,247,248,.58); --line:rgba(255,255,255,.1);
+            --accent:#fff; --accent-ink:#050506; --glow:rgba(255,255,255,.22); --brand-filter:brightness(0) invert(1);
+        }
+        html[data-theme="classic"] {
+            --page-bg:#0b0714; --text:#fff; --muted:rgba(255,255,255,.68); --line:rgba(255,255,255,.15);
+            --accent:#c084fc; --accent-ink:#0d0616; --glow:rgba(168,85,247,.45); --brand-filter:brightness(1.3);
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:var(--page-bg);color:var(--text);font-family:var(--font-body);min-height:100vh;overflow:hidden}
+        body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 50% 45%,#000,transparent 70%)}
+        .maint-card{position:relative;z-index:2}
+        .maint-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+        .maint-actions a{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.04);color:var(--text);font-family:var(--font-display);font-size:9px;font-weight:800;letter-spacing:1.8px;text-decoration:none;transition:.25s}
+        .maint-actions a:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 12px 30px var(--glow)}
+        .maint-actions a.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+        .maint-note{margin-top:22px;font-family:var(--font-display);font-size:8px;letter-spacing:2px;color:var(--muted)}
+    </style>
+</head>
+<body>
+    <div class="xenox-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <main class="maint-wrap">
+        <section class="maint-card">
+            <img class="maint-logo" src="logo-mark.png" alt="XENOX SOFTWARE">
+            <h1>XENOX SOFTWARE</h1>
+            <p>Şu anda planlı bakımdayız. Sistemlerimiz kısa süre sonra tekrar çevrimiçi olacak.<br>Anlayışınız için teşekkürler.</p>
+            <div class="maint-loader" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="maint-actions">
+                <a class="primary" href="index.html">ANA SAYFAYA DÖN ↗</a>
+                <a href="https://discord.gg/vUMqUtwMyd" target="_blank" rel="noopener">DISCORD DESTEĞİ ↗</a>
+            </div>
+            <p class="maint-note">© 2026 XENOX SOFTWARE · STATUS: MAINTENANCE</p>
+        </section>
+    </main>
+</body>
+</html>

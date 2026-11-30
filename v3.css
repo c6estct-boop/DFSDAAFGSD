@@ -1,0 +1,544 @@
+/* ============================================================
+   XENOX — V3 "NIGHTFIRE" REDESIGN
+   Full visual overhaul. Loaded last, overrides previous layers.
+   Single dark + red esports identity.
+   ============================================================ */
+
+html,
+html[data-theme="mono"],
+html[data-theme="classic"] {
+    --page-bg: #060608;
+    --text: #f7f7f8;
+    --muted: rgba(247, 247, 248, .62);
+    --muted-2: rgba(247, 247, 248, .38);
+    --line: rgba(255, 255, 255, .09);
+    --line-strong: rgba(255, 255, 255, .24);
+    --surface: rgba(255, 255, 255, .028);
+    --surface-2: rgba(255, 255, 255, .06);
+    --accent: #ff2d3f;
+    --accent-2: #ff8a76;
+    --accent-ink: #120204;
+    --glow: rgba(255, 45, 63, .3);
+    --nav-bg: rgba(8, 8, 10, .78);
+    --brand-filter: brightness(1) saturate(1.05);
+    --grid-opacity: .32;
+    --hero-halo: rgba(255, 45, 63, .2);
+    --card-glow: rgba(255, 45, 63, .24);
+    --showcase-bg: radial-gradient(ellipse at 50% 42%, rgba(255, 45, 63, .12), #060608 72%);
+    --panel-bg: rgba(255, 255, 255, .03);
+    --wow-grad: linear-gradient(100deg, #ffffff 0%, #ffb3a8 34%, #ff2d3f 66%, #ffffff 100%);
+    --font-display: 'Space Grotesk', 'Montserrat', sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(1000px 560px at 50% -12%, rgba(255, 45, 63, .18), transparent 68%),
+        radial-gradient(700px 480px at 50% 8%, rgba(255, 122, 107, .07), transparent 70%),
+        #060608 !important;
+    background-attachment: fixed;
+}
+
+html, body { overflow-x: hidden; }
+@supports (overflow-x: clip) {
+    html, body { overflow-x: clip; }
+}
+
+/* stronger topographic grid, faded at edges */
+body::before {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 26%, #000 0%, transparent 82%);
+    mask-image: radial-gradient(ellipse at 50% 26%, #000 0%, transparent 82%);
+}
+
+/* red aurora ribbons */
+.xenox-aurora i {
+    filter: blur(80px);
+    opacity: .38;
+}
+
+/* ---------- seasonal palettes ---------- */
+/* season badge + snowman visibility */
+/* snowman removed — winter keeps snow + badge only */
+.season-corner .snowman { display: none !important; }
+
+.season-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 92px;
+    margin-left: 6px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--nav-bg);
+    color: var(--text);
+    backdrop-filter: blur(12px);
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+}
+
+.season-chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    animation: wowTwinkle 2.4s ease-in-out infinite;
+}
+
+@media (max-width: 720px) {
+    .season-chip {
+        margin-bottom: 78px;
+        transform: scale(.92);
+        transform-origin: left bottom;
+    }
+}
+
+/* slightly tighter type scale */
+.hero-copy h1 {
+    font-size: clamp(48px, 7.4vw, 104px);
+}
+
+.block-head h2,
+.section-head h2 {
+    font-size: clamp(24px, 3.4vw, 42px);
+}
+
+.wow-stat b {
+    font-size: clamp(24px, 2.6vw, 34px);
+}
+
+/* ---------- nav ---------- */
+.island {
+    width: min(1320px, calc(100% - 28px));
+    border-radius: 16px;
+    border-color: var(--line);
+    background: var(--nav-bg);
+    box-shadow: 0 18px 50px -24px rgba(0, 0, 0, .8);
+}
+
+.island::before { display: none; }
+
+.brand-name { display: none !important; }
+.brand-logo { width: auto; height: 46px; max-width: none; }
+@media (max-width: 720px) {
+    .brand-logo { height: 38px; }
+}
+.brand-name small { color: var(--accent); opacity: .9; letter-spacing: .32em; }
+
+.nav-link {
+    position: relative;
+    border-radius: 8px;
+    transition: color .2s ease, background .2s ease;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: translateX(-50%);
+    transition: width .25s var(--wow-ease);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after { width: 18px; }
+
+.nav-link.active { color: var(--text); background: transparent; }
+.best-cheats { color: var(--accent); opacity: .85; }
+.theme-btn#themeToggle { display: none; }
+.dc-btn { border-radius: 10px; }
+
+/* ---------- hero: cinematic centered ---------- */
+.home-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: clamp(26px, 4vw, 46px);
+    padding-top: clamp(6px, 2vw, 22px);
+}
+
+.hero-copy {
+    align-items: center;
+    max-width: 1000px;
+}
+
+.hero-kicker {
+    border-radius: 999px;
+    padding: 7px 14px;
+    background: rgba(255, 45, 63, .08);
+    border-color: rgba(255, 45, 63, .28);
+    color: #ffd2cc;
+}
+
+.hero-copy h1 {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--text);
+    font-size: clamp(48px, 7.4vw, 104px);
+    line-height: .86;
+    letter-spacing: -.045em;
+    margin: 20px 0 18px;
+    animation: none;
+    text-wrap: balance;
+}
+
+.hero-copy h1 small {
+    display: block;
+    font-size: .17em;
+    letter-spacing: .5em;
+    font-weight: 700;
+    color: var(--accent);
+    -webkit-text-fill-color: currentColor;
+    opacity: 1;
+    margin: 0 0 .55em;
+}
+
+.hero-copy h1 span {
+    display: block;
+    background: linear-gradient(100deg, #ff2d3f, #ff8a76 55%, #ff2d3f);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0;
+    animation: wowTextFlow 9s ease-in-out infinite;
+}
+
+html[data-theme="classic"] .hero-copy h1 span {
+    background: linear-gradient(100deg, #ff2d3f, #ff8a76 55%, #ff2d3f);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.hero-games {
+    font-size: 11px;
+    letter-spacing: .42em;
+    color: var(--muted);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+}
+
+.hero-games i { color: var(--accent); opacity: .9; }
+
+.hero-desc {
+    max-width: 620px;
+    margin-inline: auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    justify-content: center;
+    gap: 12px;
+}
+
+.hero-trust {
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.hero-trust span {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 14px;
+    background: rgba(255, 255, 255, .024);
+}
+
+.hero-trust .xi { color: var(--accent); }
+
+/* hero stage becomes a wide showcase */
+.hero-stage {
+    width: 100%;
+    max-width: 1080px;
+    min-height: 0;
+    display: block;
+    margin: 4px auto 0;
+}
+
+.hero-stage::before,
+.hero-stage::after { display: none; }
+.hero-brandmark,
+.float-panel { display: none !important; }
+
+.hero-console {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    border-radius: 20px;
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 60px 140px -50px rgba(255, 45, 63, .55), 0 0 0 1px rgba(255, 255, 255, .05);
+    transform: none !important;
+}
+
+.hero-console:hover { box-shadow: 0 70px 160px -50px rgba(255, 45, 63, .7), 0 0 0 1px rgba(255, 255, 255, .1); }
+
+.console-bar { border-radius: 20px 20px 0 0; }
+.console-undetected { color: #ff9d92; }
+
+/* marquee */
+.wow-marquee {
+    margin: clamp(30px, 5vw, 56px) auto 0;
+    border-color: rgba(255, 45, 63, .24);
+    background: linear-gradient(90deg, transparent, rgba(255, 45, 63, .06), transparent);
+}
+
+.wow-marquee-track span { color: var(--muted); }
+.wow-marquee-track span i { color: var(--accent); }
+
+/* stats: clean dividers instead of cards */
+.wow-stats {
+    margin-top: 0;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .018);
+}
+
+.wow-stat {
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+    padding: 24px 26px;
+}
+
+.wow-stat:last-child { border-right: 0; }
+.wow-stat::before,
+.wow-stat::after { display: none; }
+
+.wow-stat:hover {
+    background: rgba(255, 45, 63, .06);
+    transform: none;
+    box-shadow: none;
+}
+
+/* live strip: flat divider row */
+.live-strip {
+    margin-top: 14px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .018);
+    overflow: hidden;
+}
+
+.live-strip::after { display: none; }
+.live-item { border-right: 1px solid var(--line); }
+.live-item:last-child { border-right: 0; }
+.live-item b { font-size: 16px; }
+
+/* ---------- section heads: editorial, left aligned ---------- */
+.home-block,
+.how-section,
+.features-section,
+.video-section,
+.faq-section {
+    width: min(1220px, 100%);
+    margin: clamp(50px, 7vw, 88px) auto 0;
+}
+
+.block-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: left;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.block-head.center {
+    display: block;
+    text-align: left;
+}
+
+.block-head h2,
+.section-head h2 {
+    font-size: clamp(24px, 3.4vw, 44px);
+    letter-spacing: -.03em;
+    line-height: .95;
+    padding-bottom: 0;
+}
+
+.block-head h2::after,
+.section-head h2::after { display: none; }
+
+.block-head p { margin-top: 10px; max-width: 640px; color: var(--muted); }
+.eyebrow { color: var(--accent); letter-spacing: .34em; }
+.eyebrow::before { background: var(--accent); }
+
+/* product cards */
+.home-cards { gap: 16px; }
+
+.product-card {
+    border-radius: 16px;
+    border-color: var(--line);
+    background:
+        radial-gradient(120% 90% at 50% 0%, rgba(255, 45, 63, .08), transparent 60%),
+        rgba(255, 255, 255, .02);
+    min-height: 320px;
+    padding: 22px;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 45, 63, .5);
+    box-shadow: 0 34px 90px -40px rgba(255, 45, 63, .65);
+}
+
+.card-tag {
+    border-color: rgba(255, 45, 63, .28);
+    color: #ffb3a8;
+    background: rgba(255, 45, 63, .08);
+}
+
+.product-card:hover .card-arrow {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.card-bottom h3 { letter-spacing: .02em; }
+
+/* how + features */
+.how-card,
+.feature-card {
+    border-radius: 16px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 60%),
+        rgba(255, 255, 255, .012);
+    border-color: var(--line);
+}
+
+.how-card:hover,
+.feature-card:hover {
+    border-color: rgba(255, 45, 63, .45);
+    box-shadow: 0 30px 70px -40px rgba(255, 45, 63, .6);
+}
+
+.how-num {
+    color: var(--accent);
+    -webkit-text-fill-color: transparent;
+    opacity: .9;
+}
+
+.feature-ico,
+.how-icon { color: var(--accent); border-color: rgba(255, 45, 63, .3); }
+
+/* discord section */
+.discord-community {
+    width: min(1220px, 100%);
+    margin: clamp(50px, 7vw, 88px) auto 0;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background:
+        radial-gradient(90% 140% at 0% 0%, rgba(255, 45, 63, .16), transparent 55%),
+        rgba(255, 255, 255, .02);
+    overflow: hidden;
+}
+
+/* faq */
+.faq-item {
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .018);
+    border-color: var(--line);
+}
+
+.faq-item[open] {
+    border-color: rgba(255, 45, 63, .4);
+    background: rgba(255, 45, 63, .05);
+}
+
+.faq-item summary::after { color: var(--accent); }
+
+/* video */
+.video-shell {
+    border-radius: 20px;
+    border-color: var(--line);
+    background: rgba(255, 255, 255, .015);
+}
+
+.video-tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.video-frame { border-radius: 14px; }
+
+.video-play {
+    border: 1px solid rgba(255, 45, 63, .5);
+    background: rgba(255, 45, 63, .14);
+    color: #fff;
+}
+
+/* about + rules */
+.home-about,
+.rules-teaser {
+    width: min(1220px, 100%);
+    margin: clamp(50px, 7vw, 88px) auto 0;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, rgba(255, 45, 63, .07), rgba(255, 255, 255, .015));
+}
+
+.rule-mini { border-radius: 14px; border-color: var(--line); }
+.rule-mini:hover { border-color: rgba(255, 45, 63, .4); }
+
+/* footer: minimal centered */
+.site-foot {
+    width: min(1220px, 100%);
+    margin: clamp(50px, 7vw, 90px) auto 0;
+    padding: 28px 0 34px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.site-foot .copy { color: var(--muted-2); }
+.partner-logo img { height: 24px; }
+.foot-links a { color: var(--muted); }
+.foot-links a:hover { color: var(--text); background: rgba(255, 45, 63, .1); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1040px) {
+    .hero-copy h1 { font-size: clamp(44px, 8.6vw, 82px); }
+}
+
+@media (max-width: 720px) {
+    .island { width: calc(100% - 16px); border-radius: 14px; }
+    .home-hero { gap: 26px; }
+    .hero-copy h1 { font-size: clamp(38px, 11vw, 60px); letter-spacing: -.03em; }
+    .hero-copy h1 small { letter-spacing: .34em; font-size: .2em; }
+    .hero-desc { font-size: 13px; }
+    .hero-actions { width: 100%; }
+    .block-head { align-items: flex-start; flex-direction: column; }
+    .wow-stats { grid-template-columns: 1fr; }
+    .wow-stat { border-right: 0; border-bottom: 1px solid var(--line); }
+    .wow-stat:last-child { border-bottom: 0; }
+    .live-strip { grid-template-columns: 1fr 1fr; }
+    .live-item:nth-child(2n) { border-right: 0; }
+    .site-foot { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-copy h1 span { animation: none; }
+}

@@ -1,0 +1,1278 @@
+/* ============================================================
+   XENOX — shared i18n (TR/EN) + visual effects
+   ============================================================ */
+(function () {
+    'use strict';
+
+    /* ---------- English strings for static [data-i18n] nodes ---------- */
+    var EN = {
+        /* common */
+        'nav.home': 'Home',
+        'nav.products': 'Products',
+        'nav.announcements': 'Announcements',
+        'nav.discord': 'DISCORD',
+        'nav.best': 'BEST CHEATS',
+        'foot.copy': '© 2026 XENOX SOFTWARE — ALL RIGHTS RESERVED',
+        'foot.home': 'Home',
+        'foot.products': 'Products',
+        'foot.announcements': 'Announcements',
+        'foot.terms': 'Terms of Service',
+        'foot.refund': 'Refund Policy',
+        'foot.rules': 'Rules',
+        'foot.discord': 'Discord',
+        'ticker.label': 'NEWS',
+        'ticker.all': 'ALL',
+
+        /* index */
+        'home.eyebrow': 'Beyond the limits',
+        'home.desc': 'Dark technology, limitless vision. Undetected software, instant delivery and 24/7 support — all in one place.',
+        'home.cta.products': 'EXPLORE PRODUCTS',
+        'home.cta.discord': 'JOIN DISCORD',
+        'home.status': 'ALL SYSTEMS ONLINE',
+        'home.stats.products': 'Active Products',
+        'home.stats.support': 'Live Support',
+        'home.stats.delivery': 'Instant Delivery',
+        'home.kicker': 'XENOX SOFTWARE · 2026',
+        'home.h1': '<small>XENOX SOFTWARE</small>BREAK THE<span>LIMITS.</span>',
+        'home.trust.undetected': 'UNDETECTED',
+        'home.trust.delivery': 'INSTANT DELIVERY',
+        'home.trust.support': '24/7 SUPPORT',
+        'home.console.product': 'ACTIVE LICENSE',
+        'home.console.status': 'STATUS',
+        'home.console.online': 'ONLINE',
+        'home.float.online': 'online',
+        'home.float.members': 'COMMUNITY MEMBERS',
+        'home.live.online': 'Discord online',
+        'home.live.members': 'Community members',
+        'home.live.products': 'Active products',
+        'home.live.support': 'Live support',
+        'home.featured.eyebrow': 'FEATURED',
+        'home.featured.title': 'XENOX SELECTION',
+        'home.featured.all': 'ALL PRODUCTS',
+        'home.dc.eyebrow': 'COMMUNITY',
+        'home.dc.title': 'XENOX DISCORD',
+        'home.dc.desc': 'Announcements, setup support and real customer experiences. Be part of the community.',
+        'home.dc.online': 'ONLINE',
+        'home.dc.members': 'MEMBERS',
+        'home.dc.support': 'SUPPORT',
+        'home.dc.cta': 'JOIN THE SERVER',
+        'home.how.eyebrow': 'EASY AND FAST',
+        'home.how.title': 'HOW DOES IT WORK?',
+        'home.how.desc': 'Three-step setup, instant delivery and 24/7 support.',
+        'home.how.c1.title': 'PICK YOUR PLAN',
+        'home.how.c1.desc': 'VALORANT, CS2 or HWID spoofer — choose the plan that fits your needs.',
+        'home.how.c2.title': 'ORDER ON DISCORD',
+        'home.how.c2.desc': 'Payment and delivery are handled by our staff through Discord.',
+        'home.how.c3.title': 'GET INSTANT ACCESS',
+        'home.how.c3.desc': 'Your license key and setup steps are in your hands within seconds.',
+        'home.features.eyebrow': 'WHY XENOX?',
+        'home.features.title': 'FEEL THE DIFFERENCE',
+        'home.features.c1.title': 'UNDETECTED',
+        'home.features.c1.desc': 'Continuously updated, low-risk software.',
+        'home.features.c2.title': 'INSTANT DELIVERY',
+        'home.features.c2.desc': 'Fast, automated delivery with no waiting.',
+        'home.features.c3.title': '24/7 SUPPORT',
+        'home.features.c3.desc': 'Real staff, real support on Discord.',
+        'home.features.c4.title': 'ALWAYS UPDATED',
+        'home.features.c4.desc': 'Kept current for every season and patch.',
+        'home.faq.eyebrow': 'HELP CENTER',
+        'home.faq.title': 'FREQUENTLY ASKED QUESTIONS',
+        'home.faq.q1': 'How long does delivery take?',
+        'home.faq.a1': 'Once payment is confirmed, your license key is delivered instantly through Discord.',
+        'home.faq.q2': 'Are the products detected?',
+        'home.faq.a2': 'XENOX software is updated regularly and tested for low detection risk.',
+        'home.faq.q3': 'How can I buy?',
+        'home.faq.a3': 'Join our Discord server, open a ticket in #purchase and talk to our staff.',
+        'home.faq.q4': 'Is setup support available?',
+        'home.faq.a4': 'Yes. We provide setup steps and 24/7 Discord support.',
+        'home.faq.q5': 'Can I get a refund?',
+        'home.faq.a5': 'Digital products are non-refundable after delivery. See the Refund Policy page for details.',
+        'home.video.eyebrow': 'GAMEPLAY',
+        'home.video.title': 'SEE THE PRODUCTS IN GAME',
+        'home.video.desc': 'Real gameplay recordings. Pick a product and start the video.',
+        'home.video.soon': 'TRAILER COMING SOON',
+        'home.video.hint': 'All gameplay videos are published for product showcase purposes.',
+        'detail.video': 'GAMEPLAY VIDEO',
+        'nav.giveaway': 'Giveaway',
+        'foot.giveaway': 'Giveaway',
+        'gw.prize.tag': 'PRIZE',
+        'gw.live': 'LIVE GIVEAWAY',
+        'gw.loading': 'Loading giveaway…',
+        'gw.days': 'DAYS',
+        'gw.hours': 'HRS',
+        'gw.minutes': 'MIN',
+        'gw.seconds': 'SEC',
+        'gw.joined': 'ENTRIES',
+        'gw.cta': 'JOIN GIVEAWAY',
+        'gw.empty.title': 'New giveaway coming soon',
+        'gw.empty.desc': 'It will be announced on our Discord server. Join so you do not miss it.',
+        'gw.ended': 'ENDED',
+        'gw.winner': 'WINNER',
+        'gw.page.eyebrow': 'LIVE GIVEAWAY',
+        'gw.page.title': 'JOIN THE <span>GIVEAWAY</span>',
+        'gw.page.desc': 'Live giveaways for the XENOX community. Fill in the form and watch the draw live on Discord.',
+        'gw.join.title': 'FILL IN THE FORM',
+        'gw.join.desc': 'Enter your Discord username below to join the active giveaway. The winner is announced live on Discord.',
+        'gw.join.label': 'YOUR DISCORD USERNAME',
+        'gw.join.placeholder': 'yourusername',
+        'gw.join.note': 'Only one entry per username. The winner is drawn randomly.',
+        'gw.submit': 'JOIN NOW',
+        'gw.rules.title': 'ENTRY REQUIREMENTS',
+        'gw.rules.1': 'You must be a member of the XENOX Discord server.',
+        'gw.rules.2': 'Only one entry per person. Duplicate entries are removed.',
+        'gw.rules.3': 'The winner is announced live on Discord and contacted by staff.',
+        'gw.rules.4': 'Prizes cannot be exchanged for cash and are non-transferable.',
+        'gw.history.title': 'PAST GIVEAWAYS',
+        'gw.history.empty': 'No completed giveaways yet.',
+        'gw.history.winner': 'Winner',
+        'home.legal.announcements': 'Announcements',
+        'home.legal.terms': 'Terms of Service',
+        'home.legal.refund': 'Refund Policy',
+        'home.legal.rules': 'Rules',
+        'about.eyebrow': 'ABOUT US',
+        'about.title': 'XENOX SOFTWARE',
+        'about.desc': 'XENOX SOFTWARE develops undetected CS2 and VALORANT cheats, HWID spoofer solutions and private gaming software. Instant digital delivery, 24/7 Discord support and continuous updates.',
+        'catalog.eyebrow': 'Catalog',
+        'catalog.title': 'PRODUCTS',
+        'catalog.desc': 'The best undetected cheats and HWID solutions.',
+        'catalog.trust.delivery': 'Instant Delivery',
+        'catalog.trust.private': 'Private & Undetected',
+        'catalog.trust.support': '24/7 Support',
+        'card.view': 'VIEW',
+        'val.title': 'VALORANT CHEAT',
+        'cs2.title': 'CS2 CHEAT',
+        'cs2.panel.modules': '10 Modules',
+        'spoof.panel.tag': 'One Click',
+        'buy.discord': 'BUY ON DISCORD',
+        'back': '← GO BACK',
+        'cs2.f1': 'Aimbot — FOV, smooth, humanizer',
+        'cs2.f2': 'Triggerbot — delay + randomization',
+        'cs2.f3': 'ESP — name, health, armor, weapon',
+        'cs2.f4': 'Web Radar — map tracking from your phone',
+        'cs2.f5': 'RCS — recoil control',
+        'cs2.f6': 'Grenade Assist',
+        'cs2.f7': 'Legit config included',
+        'cs2.f8': 'External — no injection, low VAC risk.',
+        'cs2.f9': 'No install. One .exe, run it while CS2 is open.',
+        'cs2.f10': 'Personal license — nobody else can use it.',
+        'spoof.f5': 'One-click HWID reset',
+        'spoof.f6': 'Instant delivery via Discord',
+        'rules.teaser.eyebrow': 'RULES',
+        'rules.teaser.title': 'Discord Rules & Purchase Terms',
+        'rules.teaser.desc': 'Read the rules before purchasing from XENOX. Purchasing any product means you accept them.',
+        'rules.teaser.c1.title': 'Digital Sales',
+        'rules.teaser.c1.desc': 'All sales are final. No refunds after the license key is delivered.',
+        'rules.teaser.c2.title': 'Chargeback = Ban',
+        'rules.teaser.c2.desc': 'Fraudulent chargebacks result in a permanent HWID and Discord ban.',
+        'rules.teaser.c3.title': 'Community',
+        'rules.teaser.c3.desc': 'Respect staff and members. Official sales happen only through #PURCHASE tickets.',
+        'rules.teaser.cta': 'READ ALL RULES',
+
+        /* announcements */
+        'ann.eyebrow': 'News Center',
+        'ann.h1': 'Announcements <span>Updates &amp; Notices</span>',
+        'ann.title': 'Announcements',
+        'ann.subtitle': 'Updates & Notices',
+        'ann.desc': 'Product updates, stock status, discounts and system notices. Follow the latest news here.',
+        'ann.chip.active': 'Active Posts',
+        'ann.chip.live': 'Live',
+        'ann.feed.title': 'All Announcements',
+        'ann.feed.loading': 'LOADING',
+        'ann.side.dc.title': 'Be the first to know',
+        'ann.side.dc.desc': 'New announcements, stock alerts and exclusive discounts are posted on our Discord server.',
+        'ann.side.dc.btn': 'JOIN DISCORD',
+        'ann.side.quick': 'Quick Access',
+        'ann.side.status': 'System Status',
+        'ann.status.site': 'Website',
+        'ann.status.online': 'Online',
+        'ann.status.delivery': 'Delivery',
+        'ann.status.active': 'Active',
+        'ann.status.support': 'Support',
+        'ann.status.always': '24/7',
+
+        /* legal */
+        'legal.eyebrow': 'Legal Information',
+        'legal.title': 'Rules, Purchase <span>Terms &amp; Refunds</span>',
+        'legal.desc': 'Terms of service, Discord rules and refund policy that apply to all digital products offered by XENOX SOFTWARE. Please read this page carefully before placing an order.',
+        'legal.updated': 'Last updated:',
+        'legal.version': 'Version:',
+        'legal.language': 'Language:',
+        'toc.title': 'CONTENTS',
+        'toc.rules': 'Rules',
+        'toc.terms': 'Terms of Service',
+        'toc.refund': 'Refund Policy',
+        'toc.note': 'For questions, contact our support team on <a href="https://discord.gg/vUMqUtwMyd" target="_blank" rel="noopener">Discord</a>.',
+
+        'rules.eyebrow': 'Terms of Service &amp; Rules',
+        'rules.title': 'RULES',
+        'rules.banner.badge': 'MANDATORY',
+        'rules.banner.desc': 'These rules apply to every order. Placing an order means you automatically accept them.',
+        'rules.intro': 'By purchasing any software, key, or service from XENOX SYSTEMS, you automatically acknowledge, understand, and agree to the following terms:',
+        'rules.s1.h': 'General Policy &amp; Digital Sales',
+        'rules.s1.b1': 'All sales are final. Due to the digital nature of our products, we do not issue refunds once a license key has been delivered or redeemed. If the product license is shared with third parties, no refund applies.',
+        'rules.s1.b2': 'Sharing, reselling, cracking, or attempting to reverse-engineer our software/loaders will lead to an immediate license revocation and permanent blacklist.',
+        'rules.s2.h': 'Compatibility &amp; User Responsibility',
+        'rules.s2.b1': 'Customers are strictly required to review product specifications (Windows 10 requirement, BIOS updates, format rules) in our product channels before purchasing.',
+        'rules.s2.b2': 'We are not responsible for user-side misconfiguration, incompatible OS builds, or third-party antivirus conflicts that the user refuses to resolve.',
+        'rules.s3.h': 'Updates &amp; Maintenance',
+        'rules.s3.b1': 'Detection statuses and game security patches are tracked 24/7.',
+        'rules.s3.b2': 'If a product enters Updating status, key time is paused or active subscription durations are fully compensated once the update is deployed.',
+        'rules.s4.h': 'Chargebacks &amp; Disputes',
+        'rules.s4.b1': 'Opening a fraudulent chargeback or payment dispute through any payment processor will result in an instant permanent HWID ban, Discord ban, and public blacklisting. No exceptions.',
+        'rules.s5.h': 'Community Conduct &amp; Support',
+        'rules.s5.b1': 'Respect staff and members. Toxic behavior, harassment in tickets, or DM advertising will result in an instant ban without refund.',
+        'rules.s5.b2': 'Official purchases are handled strictly through tickets in #PURCHASE. Xenox staff will never DM you first to sell products.',
+
+        'terms.title': 'TERMS OF SERVICE',
+        'terms.1.1': '<h3><em>1.1</em> Parties and Acceptance</h3><p>These terms of service apply between <strong>XENOX SOFTWARE</strong> (“XENOX”, “we”) and the natural person (“user”, “you”) who uses the services offered through the xenoxsoftware.pages.dev domain. By visiting the site, joining our Discord server, or purchasing any product, you confirm that you have read and accepted these terms.</p>',
+        'terms.1.2': '<h3><em>1.2</em> Nature of the Products</h3><p>All products sold through XENOX are <strong>digital software and license services</strong>. No physical shipment is made. Products consist of in-game software, HWID spoofer solutions and related license keys.</p><p>Use of the products is subject to the game developers\' and platform providers\' own terms of service. The user is responsible for the consequences of violating those agreements.</p>',
+        'terms.1.3': '<h3><em>1.3</em> Orders and Delivery</h3><p>Orders are taken through our Discord server and delivered digitally after payment confirmation. Delivery time is usually within minutes depending on the payment method and workload.</p><ul><li>The license key or setup information is sent only to the purchasing user.</li><li>XENOX cannot be held responsible for delays caused by incorrect or incomplete Discord information.</li><li>After delivery, use of the product is the user\'s responsibility.</li></ul>',
+        'terms.1.4': '<h3><em>1.4</em> License and Terms of Use</h3><p>The purchased product is a personal-use license for <strong>a single user and a single device</strong>. The following are strictly prohibited:</p><ul><li>Sharing, renting or reselling the license to third parties.</li><li>Copying, reverse-engineering or distributing the software.</li><li>Using the product for illegal activities or to harm third parties.</li><li>Attempting fake payments, chargebacks or fraud.</li></ul><p>Violation of these rules results in cancellation of the license without prior notice and a permanent ban of the account. No refunds are issued in case of violation. Sharing the license with third parties voids the refund right entirely.</p>',
+        'terms.1.5': '<h3><em>1.5</em> Account Security and Ban Risk</h3><p>Game cheats and spoofer software operate alongside game developers\' detection systems. Although XENOX products are designed to be undetected, <strong>no software can guarantee 100% protection from bans</strong>.</p><p>XENOX is not responsible for account restrictions caused by game updates, anti-cheat changes or user error. The user purchases with knowledge of the risks involved in using cheats.</p>',
+        'terms.1.6': '<h3><em>1.6</em> Intellectual Property</h3><p>All brands, logos, software code, designs and content on the site belong to XENOX SOFTWARE. They may not be copied, reproduced or used commercially without written permission.</p>',
+        'terms.1.7': '<h3><em>1.7</em> Limitation of Liability</h3><p>XENOX does not guarantee that the products will operate uninterrupted or error-free. Indirect damages, data loss, loss of profit and third-party claims are excluded. In all cases, total liability is limited to the product price paid for the relevant order.</p>',
+        'terms.1.8': '<h3><em>1.8</em> Changes and Contact</h3><p>XENOX reserves the right to update these terms without prior notice. The current version takes effect as soon as it is published on this page. For questions and requests, use the support channels on our Discord server: <strong>discord.gg/vUMqUtwMyd</strong></p>',
+
+        'refund.title': 'REFUND POLICY',
+        'refund.2.1': '<h3><em>2.1</em> General Information</h3><p>Purchased products are <strong>digital content and services performed immediately</strong>. Under the Distance Contracts Regulation, there is no right of withdrawal for digital products delivered instantly. Therefore, once the license key has been delivered, <strong>no unconditional refund is made</strong>.</p><p>However, in the exceptional cases listed below, your refund or compensation request will be evaluated.</p>',
+        'refund.2.2': '<h3><em>2.2</em> Eligible for Refund</h3><table class="policy-table"><thead><tr><th>Case</th><th>Evaluation</th></tr></thead><tbody><tr><td>Product never works</td><td class="yes">Refund / Replacement</td></tr><tr><td>Wrong product delivered</td><td class="yes">Replacement</td></tr><tr><td>Double payment charged</td><td class="yes">Refund</td></tr><tr><td>Unresolvable technical issue</td><td class="yes">Refund / Compensation</td></tr><tr><td>Game-related ban</td><td class="no">Not covered</td></tr><tr><td>Wrong product purchased</td><td class="no">Not covered</td></tr><tr><td>Device incompatibility</td><td class="no">Not covered</td></tr></tbody></table>',
+        'refund.2.3': '<h3><em>2.3</em> Requirements for a Refund Request</h3><ul><li>The request must be submitted via Discord <strong>within 24 hours</strong> of the delivery date.</li><li>Provide the order number or a payment screenshot.</li><li>Document the issue with a screen recording or photos.</li><li>Allow the technical team to inspect the issue via remote connection.</li></ul><p>The technical review period is usually <strong>1–3 business days</strong>. The user is expected to cooperate with the support team during the review.</p>',
+        'refund.2.4': '<h3><em>2.4</em> Not Covered by Refund</h3><ul><li>The license key has been delivered and the product works.</li><li>Bans, HWID bans or account restrictions issued by the game developer.</li><li>The user\'s system does not meet the requirements or the user uses the wrong operating system.</li><li>Violation of the terms of use (license sharing, resale, reverse engineering).</li><li>Sharing the product license with third parties; in this case the refund right is void.</li><li>Temporary incompatibilities after a game update; in such cases the primary solution is updates and technical support.</li><li>The user does not like the product or changes their mind.</li></ul>',
+        'refund.2.5': '<h3><em>2.5</em> Refund Method and Timeframe</h3><p>Approved refunds are made to the <strong>original payment method</strong>. The refund amount may be calculated after deducting the payment provider\'s transaction fees. Depending on banks and payment institutions, it may take <strong>5–10 business days</strong> for the amount to appear in your account.</p><p>For cryptocurrency payments, refunds are made at the exchange rate at the time of the transaction, minus the network fee.</p>',
+        'refund.2.6': '<h3><em>2.6</em> Replacement and Compensation</h3><p>Instead of a refund, the following alternatives may be offered with the user\'s approval:</p><ul><li>Free license renewal or extension for the same product.</li><li>Exchange for a different product of equivalent value.</li><li>Partial refund where technically possible.</li></ul>',
+        'refund.2.7': '<h3><em>2.7</em> Chargebacks and Abuse</h3><p>Instead of initiating a chargeback (bank dispute) directly with the payment provider, you must first contact our support team. Unjustified or malicious chargeback attempts result in cancellation of the license and a permanent ban from all XENOX services.</p><div class="note-box"><span class="ico">!</span><div><p><b>Important:</b> Refund requests are accepted only via Discord. No form or message on the site is considered a refund application. Support: <b>discord.gg/vUMqUtwMyd</b></p></div></div>',
+        'refund.2.8': '<h3><em>2.8</em> Acceptance and Validity</h3><p>By completing a purchase, the user declares that they have read, understood and accepted this refund policy. The policy takes effect on the date it is published on the site and may be updated by XENOX.</p>'
+    };
+
+    /* Whole-article bodies */
+    EN['terms.body'] = '<div class="clause">' + EN['terms.1.1'] + '</div>' +
+        '<div class="clause">' + EN['terms.1.2'] + '</div>' +
+        '<div class="clause">' + EN['terms.1.3'] + '</div>' +
+        '<div class="clause">' + EN['terms.1.4'] + '</div>' +
+        '<div class="clause">' + EN['terms.1.5'] + '</div>' +
+        '<div class="clause">' + EN['terms.1.6'] + '</div>' +
+        '<div class="clause">' + EN['terms.1.7'] + '</div>' +
+        '<div class="clause">' + EN['terms.1.8'] + '</div>';
+    EN['refund.body'] = '<div class="clause">' + EN['refund.2.1'] + '</div>' +
+        '<div class="clause">' + EN['refund.2.2'] + '</div>' +
+        '<div class="clause">' + EN['refund.2.3'] + '</div>' +
+        '<div class="clause">' + EN['refund.2.4'] + '</div>' +
+        '<div class="clause">' + EN['refund.2.5'] + '</div>' +
+        '<div class="clause">' + EN['refund.2.6'] + '</div>' +
+        '<div class="clause">' + EN['refund.2.7'] + '</div>' +
+        '<div class="clause">' + EN['refund.2.8'] + '</div>';
+
+    /* ---------- Dynamic strings (both languages) ---------- */
+    var S = {
+        tr: {
+            'loader.connecting': 'BAĞLANIYOR',
+            'loader.slow': 'YAVAŞ BAĞLANTI',
+            'loader.mid': '3G BAĞLANTI',
+            'loader.fast': 'HIZLI BAĞLANTI',
+            'loader.ready': 'HAZIR',
+            'loader.offline': 'ÇEVRİMDIŞI',
+            'card.view': 'İNCELE',
+            'ann.latest': 'SON DUYURU',
+            'ann.post': 'DUYURU',
+            'ann.now': 'GÜNCEL',
+            'ann.archive': 'ARŞİV',
+            'ann.records': '{n} KAYIT',
+            'ann.none': 'KAYIT YOK',
+            'ann.empty.title': 'Henüz duyuru yok',
+            'ann.empty.desc': 'Yeni duyurular yayınlandığında burada görünecek.',
+            'cat.notice': 'BİLDİRİM',
+            'cat.discount': 'İNDİRİM',
+            'cat.stock': 'STOK',
+            'cat.update': 'GÜNCELLEME',
+            'cat.system': 'SİSTEM',
+            'gw.prize.tag': 'ÖDÜL',
+            'gw.live': 'CANLI ÇEKİLİŞ',
+            'gw.loading': 'Çekiliş yükleniyor…',
+            'gw.days': 'GÜN',
+            'gw.hours': 'SAAT',
+            'gw.minutes': 'DK',
+            'gw.seconds': 'SN',
+            'gw.joined': 'KATILIMCI',
+            'gw.cta': 'ÇEKİLİŞE KATIL',
+            'gw.empty.title': 'Yeni çekiliş çok yakında',
+            'gw.empty.desc': 'Discord sunucumuzda duyurulacak. Kaçırmamak için katıl.',
+            'gw.ended': 'SONA ERDİ',
+            'gw.winner': 'KAZANAN',
+            'gw.form.success': 'KATILIMIN ALINDI!',
+            'gw.form.duplicate': 'Bu isimle zaten katıldın.',
+            'gw.form.error': 'Katılım alınamadı, tekrar dene.',
+            'gw.page.eyebrow': 'CANLI ÇEKİLİŞ',
+            'gw.page.title': 'ÇEKİLİŞE <span>KATIL</span>',
+            'gw.page.desc': 'XENOX topluluğu için canlı çekilişler. Formu doldur, kazananı Discord’da canlı izle.',
+            'gw.join.title': 'FORMU DOLDUR',
+            'gw.join.desc': 'Aktif çekilişe katılmak için Discord kullanıcı adını aşağıya gir. Kazanan Discord’da canlı açıklanır.',
+            'gw.join.label': 'DISCORD KULLANICI ADIN',
+            'gw.join.placeholder': 'kullanıcıadın',
+            'gw.join.note': 'Kullanıcı adı başına tek katılım geçerlidir. Kazanan rastgele seçilir.',
+            'gw.submit': 'KATIL',
+            'gw.rules.title': 'KATILIM ŞARTLARI',
+            'gw.rules.1': 'XENOX Discord sunucusuna üye olman gerekir.',
+            'gw.rules.2': 'Kişi başı tek katılım. Tekrarlanan katılımlar silinir.',
+            'gw.rules.3': 'Kazanan Discord’da canlı açıklanır ve yetkililer tarafından iletişime geçilir.',
+            'gw.rules.4': 'Ödüller nakde çevrilemez ve devredilemez.',
+            'gw.history.title': 'GEÇMİŞ ÇEKİLİŞLER',
+            'gw.history.empty': 'Henüz tamamlanan çekiliş yok.',
+            'gw.history.winner': 'Kazanan',
+            'gw.count.loading': 'YÜKLENİYOR…'
+        },
+        en: {
+            'loader.connecting': 'CONNECTING',
+            'loader.slow': 'SLOW CONNECTION',
+            'loader.mid': '3G CONNECTION',
+            'loader.fast': 'FAST CONNECTION',
+            'loader.ready': 'READY',
+            'loader.offline': 'OFFLINE',
+            'card.view': 'VIEW',
+            'ann.latest': 'LATEST',
+            'ann.post': 'NOTICE',
+            'ann.now': 'NEW',
+            'ann.archive': 'ARCHIVE',
+            'ann.records': '{n} ENTRIES',
+            'ann.none': 'NO ENTRIES',
+            'ann.empty.title': 'No announcements yet',
+            'ann.empty.desc': 'New announcements will appear here once published.',
+            'cat.notice': 'NOTICE',
+            'cat.discount': 'DISCOUNT',
+            'cat.stock': 'STOCK',
+            'cat.update': 'UPDATE',
+            'cat.system': 'SYSTEM',
+            'gw.live': 'LIVE GIVEAWAY',
+            'gw.loading': 'Loading giveaway…',
+            'gw.days': 'DAYS',
+            'gw.hours': 'HRS',
+            'gw.minutes': 'MIN',
+            'gw.seconds': 'SEC',
+            'gw.joined': 'ENTRIES',
+            'gw.cta': 'JOIN GIVEAWAY',
+            'gw.empty.title': 'New giveaway coming soon',
+            'gw.empty.desc': 'It will be announced on our Discord server. Join so you do not miss it.',
+            'gw.ended': 'ENDED',
+            'gw.winner': 'WINNER',
+            'gw.form.success': 'YOU ARE IN!',
+            'gw.form.duplicate': 'You already joined with this name.',
+            'gw.form.error': 'Could not join, please try again.',
+            'gw.page.title': 'JOIN THE <span>GIVEAWAY</span>',
+            'gw.page.desc': 'Live giveaways for the XENOX community. Fill in the form and watch the draw live on Discord.',
+            'gw.history.title': 'PAST GIVEAWAYS',
+            'gw.history.empty': 'No completed giveaways yet.',
+            'gw.history.winner': 'Winner',
+            'gw.count.loading': 'LOADING…'
+        }
+    };
+
+    var STORE = 'xenox-lang';
+    var current = 'tr';
+
+    function detectLang() {
+        /* Site is English-only */
+        return 'en';
+    }
+
+    current = detectLang();
+    window.XENOX_LANG = current;
+
+    window.XENOX_T = function (key) {
+        var pack = S[window.XENOX_LANG] || S.tr;
+        return pack[key] || S.tr[key] || key;
+    };
+
+    var trHTML = new WeakMap();
+    var trPlaceholder = new WeakMap();
+
+    function applyLang(lang, persist) {
+        lang = lang === 'en' ? 'en' : 'tr';
+        current = lang;
+        window.XENOX_LANG = lang;
+        document.documentElement.lang = lang;
+
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            var key = el.getAttribute('data-i18n');
+            if (!trHTML.has(el)) trHTML.set(el, el.innerHTML);
+            if (lang === 'en' && EN[key] != null) {
+                el.innerHTML = EN[key];
+            } else {
+                el.innerHTML = trHTML.get(el);
+            }
+        }
+
+        var phs = document.querySelectorAll('[data-i18n-placeholder]');
+        for (var p = 0; p < phs.length; p++) {
+            var phEl = phs[p];
+            var phKey = phEl.getAttribute('data-i18n-placeholder');
+            if (!trPlaceholder.has(phEl)) trPlaceholder.set(phEl, phEl.getAttribute('placeholder') || '');
+            phEl.setAttribute('placeholder', lang === 'en' && EN[phKey] != null ? EN[phKey] : trPlaceholder.get(phEl));
+        }
+
+        var root = document.documentElement;
+        var title = root.getAttribute('data-title-' + lang);
+        if (!title) title = root.getAttribute('data-title-tr');
+        if (title) document.title = title;
+
+        var desc = root.getAttribute('data-desc-' + lang);
+        if (desc) {
+            var meta = document.querySelector('meta[name="description"]');
+            if (meta) meta.setAttribute('content', desc);
+        }
+
+        var lbl = document.getElementById('langLabel');
+        if (lbl) lbl.textContent = lang === 'tr' ? 'EN' : 'TR';
+
+        var flags = document.querySelectorAll('.lang-flag');
+        for (var f = 0; f < flags.length; f++) {
+            var isActive = flags[f].getAttribute('data-lang') === lang;
+            flags[f].classList.toggle('active', isActive);
+            flags[f].setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        }
+
+        var langValue = document.getElementById('legalLangValue');
+        if (langValue) langValue.textContent = 'English';
+
+        if (persist) {
+            try { localStorage.setItem(STORE, lang); } catch (e) {}
+        }
+
+        document.dispatchEvent(new CustomEvent('xenox:lang', { detail: { lang: lang } }));
+    }
+
+    window.setXenoxLang = function (lang) { applyLang(lang, true); };
+    window.toggleLang = function () { applyLang(current === 'tr' ? 'en' : 'tr', true); };
+
+    applyLang(current, false);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { applyLang(current, false); });
+    }
+
+    /* ---------- Visual effects ---------- */
+    var reduced = false;
+    try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+    function initFX() {
+        if (!document.body) return;
+
+        /* scroll progress */
+        if (!document.querySelector('.scroll-progress')) {
+            var bar = document.createElement('div');
+            bar.className = 'scroll-progress';
+            bar.setAttribute('aria-hidden', 'true');
+            bar.innerHTML = '<span></span>';
+            document.body.appendChild(bar);
+            var fill = bar.firstChild;
+            var ticking = false;
+            function paint() {
+                var doc = document.documentElement;
+                var max = doc.scrollHeight - window.innerHeight;
+                var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+                fill.style.transform = 'scaleX(' + p + ')';
+                ticking = false;
+            }
+            window.addEventListener('scroll', function () {
+                if (!ticking) { ticking = true; requestAnimationFrame(paint); }
+            }, { passive: true });
+            window.addEventListener('resize', paint, { passive: true });
+            paint();
+        }
+
+        /* live data works even with reduced motion */
+        initDiscord();
+        initGiveaway();
+        initHelpChat();
+        initCustomCss();
+        initTracking();
+
+        if (reduced) return;
+
+        initCustomCursor();
+        initHeroPointer();
+
+        /* floating orbs */
+        if (!document.querySelector('.fx-orbs')) {
+            var orbs = document.createElement('div');
+            orbs.className = 'fx-orbs';
+            orbs.setAttribute('aria-hidden', 'true');
+            orbs.innerHTML = '<span class="fx-orb a"></span><span class="fx-orb b"></span><span class="fx-orb c"></span>';
+            document.body.appendChild(orbs);
+        }
+
+        /* cursor spotlight */
+        var fine = false;
+        try { fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+        if (fine && !document.querySelector('.cursor-glow')) {
+            var glow = document.createElement('div');
+            glow.className = 'cursor-glow';
+            glow.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(glow);
+            var tx = -9999, ty = -9999, cx = -9999, cy = -9999;
+            window.addEventListener('mousemove', function (e) {
+                tx = e.clientX;
+                ty = e.clientY;
+                if (cx < -9000) { cx = tx; cy = ty; }
+            }, { passive: true });
+            (function follow() {
+                cx += (tx - cx) * 0.12;
+                cy += (ty - cy) * 0.12;
+                glow.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+                requestAnimationFrame(follow);
+            })();
+        }
+
+        /* shine sweep */
+        var shineTargets = document.querySelectorAll('.product-card, .btn, .side-btn, .side-card, .rule-mini, .price-box, .ann-card, .note-box, .dc-btn');
+        for (var i = 0; i < shineTargets.length; i++) shineTargets[i].classList.add('fx-shine');
+
+        /* scroll reveal */
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+
+            var observe = function (root) {
+                var scope = root || document;
+                var items = scope.querySelectorAll('.reveal:not(.in)');
+                for (var j = 0; j < items.length; j++) io.observe(items[j]);
+            };
+
+            window.XENOX_REVEAL = observe;
+
+            /* Reveal above-the-fold content immediately (also safe in background tabs
+               where IntersectionObserver callbacks can be deferred). */
+            var initial = document.querySelectorAll('.reveal');
+            for (var k = 0; k < initial.length; k++) {
+                var rect = initial[k].getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0 && rect.top < window.innerHeight * 0.96) {
+                    initial[k].classList.add('in');
+                }
+            }
+
+            document.documentElement.classList.add('fx-ready');
+            observe(document);
+            window.addEventListener('load', function () { observe(document); });
+
+            /* Scroll fallback: some embedded/background views defer IntersectionObserver
+               callbacks, so also reveal elements by geometry on scroll. */
+            var lastRevealCheck = 0;
+            var revealVisible = function () {
+                var now = Date.now();
+                if (now - lastRevealCheck < 120) return;
+                lastRevealCheck = now;
+                var vh = window.innerHeight;
+                var items = document.querySelectorAll('.reveal:not(.in)');
+                for (var n = 0; n < items.length; n++) {
+                    var r = items[n].getBoundingClientRect();
+                    if (r.width > 0 && r.height > 0 && r.top < vh * 0.94 && r.bottom > 0) {
+                        items[n].classList.add('in');
+                    }
+                }
+            };
+            window.addEventListener('scroll', revealVisible, { passive: true });
+            window.addEventListener('resize', revealVisible, { passive: true });
+            window.XENOX_REVEAL_NOW = revealVisible;
+            setTimeout(revealVisible, 400);
+
+            /* Some webviews pause scroll events entirely; keep a light timer
+               for the first seconds so content never stays invisible. */
+            var revealTimer = setInterval(revealVisible, 650);
+            setTimeout(function () { clearInterval(revealTimer); }, 18000);
+        }
+
+        /* ---------- 2026 extra motion ---------- */
+        initEmojiBurst();
+        initCardFX();
+        initCursorSparkles();
+        initCounters();
+        initPageFade();
+    }
+
+    /* ---------- Emoji burst on key clicks ---------- */
+    function initEmojiBurst() {
+        var pool = ['xi-bolt', 'xi-fire', 'xi-skull', 'xi-target', 'xi-spark', 'xi-gem', 'xi-rocket', 'xi-ghost'];
+        var last = 0;
+
+        document.addEventListener('pointerdown', function (e) {
+            var target = e.target && e.target.closest
+                ? e.target.closest('.btn-primary, .js-discord, .product-card, .back-btn, .theme-btn, .lang-btn, .side-btn, .rule-mini')
+                : null;
+            if (!target) return;
+
+            var now = Date.now();
+            if (now - last < 130) return;
+            last = now;
+
+            var x = e.clientX;
+            var y = e.clientY;
+            if (!x && !y) {
+                var r = target.getBoundingClientRect();
+                x = r.left + r.width / 2;
+                y = r.top + r.height / 2;
+            }
+
+            for (var i = 0; i < 10; i++) {
+                var s = document.createElement('span');
+                s.className = 'emoji-burst' + (Math.random() < 0.35 ? ' alt' : '');
+                s.innerHTML = '<svg class="xi" aria-hidden="true"><use href="#' + pool[(Math.random() * pool.length) | 0] + '"></use></svg>';
+
+                var ang = Math.random() * Math.PI * 2;
+                var dist = 34 + Math.random() * 118;
+                s.style.left = x + 'px';
+                s.style.top = y + 'px';
+                s.style.setProperty('--tx', Math.round(Math.cos(ang) * dist) + 'px');
+                s.style.setProperty('--ty', Math.round(Math.sin(ang) * dist - 46) + 'px');
+                s.style.setProperty('--rot', Math.round(Math.random() * 360 - 180) + 'deg');
+                s.style.animationDuration = (0.68 + Math.random() * 0.32).toFixed(2) + 's';
+                document.body.appendChild(s);
+
+                (function (node) {
+                    setTimeout(function () {
+                        if (node.parentNode) node.parentNode.removeChild(node);
+                    }, 1200);
+                })(s);
+            }
+        }, { passive: true });
+    }
+
+    /* ---------- Product cards: spotlight + 3D tilt + eye tracking ---------- */
+    function initCardFX() {
+        var cards = document.querySelectorAll('.product-card');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        for (var i = 0; i < cards.length; i++) {
+            (function (card) {
+                var glare = document.createElement('span');
+                glare.className = 'pc-glare';
+                glare.setAttribute('aria-hidden', 'true');
+                card.appendChild(glare);
+
+                var beam = document.createElement('span');
+                beam.className = 'pc-beam';
+                beam.setAttribute('aria-hidden', 'true');
+                card.appendChild(beam);
+
+                var eye = card.querySelector('.pc-eye i');
+
+                function move(e) {
+                    if (e.pointerType && e.pointerType !== 'mouse') return;
+                    var r = card.getBoundingClientRect();
+                    var px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+                    var py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+
+                    card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+                    card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+
+                    if (!reduce) {
+                        card.style.setProperty('--rx', ((0.5 - py) * 9).toFixed(2) + 'deg');
+                        card.style.setProperty('--ry', ((px - 0.5) * 13).toFixed(2) + 'deg');
+                    }
+                    if (eye) {
+                        eye.style.setProperty('--ex', ((px - 0.5) * 6).toFixed(1) + 'px');
+                        eye.style.setProperty('--ey', ((py - 0.5) * 4).toFixed(1) + 'px');
+                    }
+                }
+
+                function reset() {
+                    card.style.removeProperty('--mx');
+                    card.style.removeProperty('--my');
+                    card.style.removeProperty('--rx');
+                    card.style.removeProperty('--ry');
+                    if (eye) {
+                        eye.style.removeProperty('--ex');
+                        eye.style.removeProperty('--ey');
+                    }
+                }
+
+                card.addEventListener('pointermove', move, { passive: true });
+                card.addEventListener('pointerleave', reset);
+                card.addEventListener('blur', reset);
+            })(cards[i]);
+        }
+    }
+
+    /* ---------- Cursor sparkle trail ---------- */
+    function initCursorSparkles() {
+        if (window.matchMedia) {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (!window.matchMedia('(pointer: fine)').matches) return;
+        }
+
+        var icons = ['xi-spark', 'xi-bolt', 'xi-gem'];
+        var last = 0;
+
+        document.addEventListener('pointermove', function (e) {
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            var now = Date.now();
+            if (now - last < 95) return;
+            last = now;
+
+            var s = document.createElement('span');
+            s.className = 'cursor-spark';
+            s.innerHTML = '<svg class="xi" aria-hidden="true"><use href="#' + icons[(Math.random() * icons.length) | 0] + '"></use></svg>';
+            s.style.left = e.clientX + 'px';
+            s.style.top = e.clientY + 'px';
+            s.style.setProperty('--sx', Math.round(Math.random() * 26 - 13) + 'px');
+            s.style.setProperty('--sy', Math.round(-18 - Math.random() * 26) + 'px');
+            s.style.setProperty('--sr', Math.round(Math.random() * 180 - 90) + 'deg');
+            document.body.appendChild(s);
+
+            setTimeout(function () {
+                if (s.parentNode) s.parentNode.removeChild(s);
+            }, 950);
+        }, { passive: true });
+    }
+
+    /* ---------- Animated stat counters ---------- */
+    function initCounters() {
+        var els = document.querySelectorAll('[data-count]');
+        if (!els.length) return;
+
+        function run(el) {
+            if (el.getAttribute('data-counted')) return;
+            el.setAttribute('data-counted', '1');
+
+            var end = parseFloat(el.getAttribute('data-count')) || 0;
+            var suffix = el.getAttribute('data-suffix') || '';
+            var t0 = performance.now();
+            var dur = 1000;
+
+            function step(now) {
+                var p = Math.min(1, (now - t0) / dur);
+                var eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(end * eased) + suffix;
+                if (p < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    el.textContent = end + suffix;
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        run(entry.target);
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+            for (var i = 0; i < els.length; i++) io.observe(els[i]);
+        } else {
+            for (var j = 0; j < els.length; j++) run(els[j]);
+        }
+
+        /* Geometry fallback for deferred IntersectionObserver callbacks. */
+        var lastCheck = 0;
+        var check = function () {
+            var now = Date.now();
+            if (now - lastCheck < 120) return;
+            lastCheck = now;
+            var vh = window.innerHeight;
+            for (var k = 0; k < els.length; k++) {
+                if (els[k].getAttribute('data-counted')) continue;
+                var r = els[k].getBoundingClientRect();
+                if (r.width > 0 && r.height > 0 && r.top < vh * 0.92 && r.bottom > 0) run(els[k]);
+            }
+        };
+        window.addEventListener('scroll', check, { passive: true });
+        window.addEventListener('resize', check, { passive: true });
+        setTimeout(check, 500);
+        var countTimer = setInterval(check, 650);
+        setTimeout(function () { clearInterval(countTimer); }, 18000);
+    }
+
+    /* ---------- Fade between pages ---------- */
+    function initPageFade() {
+        document.addEventListener('click', function (e) {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+            var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+
+            var href = a.getAttribute('href');
+            if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+
+            var url;
+            try { url = new URL(a.href, location.href); } catch (err) { return; }
+            if (url.origin !== location.origin) return;
+            if (url.pathname === location.pathname && url.search === location.search) return;
+            if (/\.(png|jpe?g|webp|gif|svg|zip|txt|xml)$/i.test(url.pathname)) return;
+
+            e.preventDefault();
+            document.documentElement.classList.add('xenox-leaving');
+            setTimeout(function () { location.href = a.href; }, 180);
+        });
+    }
+
+
+
+    /* ---------- Custom cursor + hero pointer response ---------- */
+    function initCustomCursor() {
+        if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        if (document.querySelector('.xo-cursor-dot')) return;
+        var dot = document.createElement('span');
+        dot.className = 'xo-cursor-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        var ring = document.createElement('span');
+        ring.className = 'xo-cursor-ring';
+        ring.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(dot);
+        document.body.appendChild(ring);
+        document.body.classList.add('xo-cursor-on');
+
+        var tx = -100, ty = -100, rx = -100, ry = -100;
+        window.addEventListener('pointermove', function (e) {
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            tx = e.clientX; ty = e.clientY;
+            if (rx < -90) { rx = tx; ry = ty; }
+        }, { passive: true });
+
+        document.addEventListener('pointerover', function (e) {
+            var t = e.target;
+            if (!t || !t.closest) return;
+            var hot = t.closest('a, button, .product-card, .faq-item summary, .gw-prize-card, input, textarea, select');
+            ring.classList.toggle('is-hot', !!hot);
+        }, { passive: true });
+
+        (function follow() {
+            dot.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0)';
+            rx += (tx - rx) * 0.16;
+            ry += (ty - ry) * 0.16;
+            ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
+            requestAnimationFrame(follow);
+        })();
+    }
+
+    function initHeroPointer() {
+        var stage = document.querySelector('.hero-stage');
+        var consoleEl = document.querySelector('.hero-console');
+        if (!stage || !consoleEl) return;
+        if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        stage.addEventListener('pointermove', function (e) {
+            var r = stage.getBoundingClientRect();
+            var px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+            var py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+            consoleEl.style.setProperty('--cx', ((0.5 - py) * 7).toFixed(2) + 'deg');
+            consoleEl.style.setProperty('--cy', ((px - 0.5) * 10).toFixed(2) + 'deg');
+        }, { passive: true });
+        stage.addEventListener('pointerleave', function () {
+            consoleEl.style.removeProperty('--cx');
+            consoleEl.style.removeProperty('--cy');
+        });
+    }
+
+    /* ---------- Help chat (bottom-left) ---------- */
+    function initHelpChat() {
+        if (document.querySelector('.xo-chat')) return;
+
+        var CHAT = {
+            tr: {
+                title: 'XENOX ASİSTAN',
+                status: 'Çevrimiçi · anında yanıt',
+                open: 'Yardım',
+                hello: 'Selam! Ben XENOX asistanı. Ürünler, teslimat, ödeme, çekiliş ve iade hakkında her şeyi sorabilirsin.',
+                placeholder: 'Bir şey yaz…',
+                chips: ['Ürünler', 'Teslimat', 'Ödeme', 'Çekiliş', 'İade', 'Discord'],
+                answers: [
+                    { k: ['ürün', 'hile', 'product', 'cheat', 'fiyat', 'price'], a: '3 aktif ürün var: VALORANT External, CS2 External ve OneClick Spoofer. Ürünler sekmesinden detaylara ve fiyatlara bakabilirsin.' },
+                    { k: ['teslim', 'delivery', 'ne zaman', 'süre'], a: 'Teslimat dijital ve anında. Ödeme onaylandıktan sonra lisans anahtarın Discord üzerinden dakikalar içinde iletilir.' },
+                    { k: ['ödeme', 'payment', 'satın', 'buy', 'sipariş'], a: 'Ödeme Discord üzerinden yapılır. Sunucuda #purchase kanalından ticket aç, yetkili ekip seninle ilgilensin.' },
+                    { k: ['çekiliş', 'giveaway', 'kazan'], a: 'Canlı çekilişler için Çekiliş sekmesine git. Aktif çekilişe kullanıcı adınla katıl; kazanan Discord’da canlı açıklanır.' },
+                    { k: ['iade', 'refund', 'para'], a: 'Dijital ürünlerde teslimat sonrası iade yok. Teknik sorunlarda 24 saat içinde Discord’dan talep açabilirsin. Lisansı 3. kişilerle paylaşırsan iade hakkı tamamen düşer.' },
+                    { k: ['discord', 'destek', 'support', 'yardım'], a: 'Discord: discord.gg/vUMqUtwMyd — 7/24 destek, duyurular ve çekilişler burada.' },
+                    { k: ['kural', 'rules', 'tos', 'şart'], a: 'Kurallar, kullanım şartları ve iade politikası İade/Kurallar sayfasında. Chargeback denemesi kalıcı ban demek.' }
+                ],
+                fallback: 'Bunu en iyi Discord ekibimiz yanıtlar. İstersen ürünler, teslimat, ödeme, çekiliş veya iade hakkında soru sorabilirsin.',
+                join: 'DISCORD’A KATIL'
+            },
+            en: {
+                title: 'XENOX ASSISTANT',
+                status: 'Online · instant answers',
+                open: 'Help',
+                hello: 'Hi! I am the XENOX assistant. Ask me anything about products, delivery, payment, giveaways or refunds.',
+                placeholder: 'Type something…',
+                chips: ['Products', 'Delivery', 'Payment', 'Giveaway', 'Refund', 'Discord'],
+                answers: [
+                    { k: ['product', 'cheat', 'price', 'ürün', 'hile'], a: 'We have 3 active products: VALORANT External, CS2 External and OneClick Spoofer. Check the Products tab for details and pricing.' },
+                    { k: ['delivery', 'when', 'time', 'teslim'], a: 'Delivery is digital and instant. After payment confirmation your license key is sent through Discord within minutes.' },
+                    { k: ['payment', 'buy', 'order', 'ödeme', 'satın'], a: 'Payment is handled on Discord. Open a ticket in #purchase and our staff will take care of you.' },
+                    { k: ['giveaway', 'win', 'çekiliş'], a: 'For live giveaways open the Giveaway tab. Join the active one with your username; the winner is announced live on Discord.' },
+                    { k: ['refund', 'money', 'iade'], a: 'Digital products are non-refundable after delivery. For technical issues open a ticket within 24 hours. If the license is shared with third parties, the refund right is void.' },
+                    { k: ['discord', 'support', 'help', 'destek'], a: 'Discord: discord.gg/vUMqUtwMyd — 24/7 support, announcements and giveaways.' },
+                    { k: ['rules', 'tos', 'terms', 'kural'], a: 'Rules, terms of service and refund policy are on the Rules/Refund page. Chargebacks result in a permanent ban.' }
+                ],
+                fallback: 'Our Discord staff can answer that best. You can also ask me about products, delivery, payment, giveaways or refunds.',
+                join: 'JOIN DISCORD'
+            }
+        };
+
+        var wrap = document.createElement('div');
+        wrap.className = 'xo-chat';
+        wrap.innerHTML =
+            '<button type="button" class="xo-chat-toggle" aria-expanded="false" aria-label="Help">' +
+                '<span class="xo-chat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H6l-3 2 1-5a8 8 0 1 1 17-3Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span>' +
+                '<span class="xo-chat-label">Yardım</span><span class="xo-chat-ping"></span>' +
+            '</button>' +
+            '<div class="xo-chat-panel" role="dialog" aria-label="XENOX Assistant">' +
+                '<div class="xo-chat-head"><span class="xo-chat-avatar">X</span><div><b class="xo-chat-title">XENOX ASİSTAN</b><small><span class="live-dot"></span><span class="xo-chat-status">Çevrimiçi</span></small></div><button type="button" class="xo-chat-close" aria-label="Close">×</button></div>' +
+                '<div class="xo-chat-log"></div>' +
+                '<div class="xo-chat-chips"></div>' +
+                '<form class="xo-chat-form"><input type="text" maxlength="120" placeholder="Bir şey yaz…" aria-label="Message"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3L3 11.5Z"/></svg></button></form>' +
+            '</div>';
+        document.body.appendChild(wrap);
+
+        var toggle = wrap.querySelector('.xo-chat-toggle');
+        var close = wrap.querySelector('.xo-chat-close');
+        var log = wrap.querySelector('.xo-chat-log');
+        var chips = wrap.querySelector('.xo-chat-chips');
+        var form = wrap.querySelector('.xo-chat-form');
+        var input = form.querySelector('input');
+        var greeted = false;
+
+        function lang() { return window.XENOX_LANG === 'en' ? 'en' : 'tr'; }
+        function pack() { return CHAT[lang()]; }
+
+        function add(text, who) {
+            var msg = document.createElement('div');
+            msg.className = 'xo-msg ' + (who || 'bot');
+            msg.textContent = text;
+            log.appendChild(msg);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function paint() {
+            var p = pack();
+            wrap.querySelector('.xo-chat-label').textContent = p.open;
+            wrap.querySelector('.xo-chat-title').textContent = p.title;
+            wrap.querySelector('.xo-chat-status').textContent = p.status;
+            wrap.querySelector('.xo-chat-form input').placeholder = p.placeholder;
+            wrap.querySelector('.xo-chat-form input').setAttribute('aria-label', p.placeholder);
+            chips.innerHTML = p.chips.map(function (c) {
+                return '<button type="button" class="xo-chip">' + c + '</button>';
+            }).join('');
+            if (!greeted) {
+                greeted = true;
+                add(p.hello, 'bot');
+            }
+        }
+
+        function reply(text) {
+            var p = pack();
+            var t = String(text).toLowerCase();
+            var hit = null;
+            for (var i = 0; i < p.answers.length; i++) {
+                var item = p.answers[i];
+                for (var j = 0; j < item.k.length; j++) {
+                    if (t.indexOf(item.k[j]) !== -1) { hit = item; break; }
+                }
+                if (hit) break;
+            }
+            add(hit ? hit.a : p.fallback, 'bot');
+        }
+
+        toggle.addEventListener('click', function () {
+            var open = wrap.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (open) setTimeout(function () { input.focus(); }, 200);
+        });
+        close.addEventListener('click', function () { wrap.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); });
+
+        chips.addEventListener('click', function (e) {
+            var chip = e.target.closest('.xo-chip');
+            if (!chip) return;
+            add(chip.textContent, 'user');
+            reply(chip.textContent);
+        });
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var value = input.value.trim();
+            if (!value) return;
+            add(value, 'user');
+            input.value = '';
+            setTimeout(function () { reply(value); }, 350);
+        });
+
+        paint();
+        document.addEventListener('xenox:lang', paint);
+    }
+
+    /* ---------- Custom CSS from admin ---------- */
+    function initCustomCss() {
+        if (document.getElementById('xenoxCustomCss')) return;
+        fetch('/api/custom-css', { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.text() : ''; })
+            .then(function (css) {
+                if (!css || css.length > 60000) return;
+                var style = document.createElement('style');
+                style.id = 'xenoxCustomCss';
+                style.textContent = css;
+                document.head.appendChild(style);
+            })
+            .catch(function () {});
+    }
+
+    /* ---------- Lightweight analytics ---------- */
+    function initTracking() {
+        try {
+            if (document.getElementById('homeContent')) return;
+            fetch('/api/track', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: 'page', id: (location.pathname.replace(/^\/|\/$/g, '').replace(/\.html$/, '') || 'home'), path: location.pathname })
+            }).catch(function () {});
+        } catch (e) {}
+    }
+
+    window.XENOX_TRACK = function (type, id) {
+        try {
+            fetch('/api/track', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: type, id: id, path: location.pathname })
+            }).catch(function () {});
+        } catch (e) {}
+    };
+
+    /* ---------- Live Discord member / online counters ---------- */
+    var discordData = null;
+
+    function fmtInt(n) {
+        if (n === null || n === undefined || isNaN(n)) return '—';
+        try { return Number(n).toLocaleString(current === 'en' ? 'en-US' : 'tr-TR'); } catch (e) { return String(n); }
+    }
+
+    function paintDiscord(data) {
+        if (!data) return;
+        discordData = data;
+        var online = document.querySelectorAll('[data-discord-online]');
+        for (var i = 0; i < online.length; i++) online[i].textContent = fmtInt(data.online);
+        var members = document.querySelectorAll('[data-discord-members]');
+        for (var j = 0; j < members.length; j++) members[j].textContent = fmtInt(data.members);
+        if (data.icon) {
+            var icons = document.querySelectorAll('[data-discord-icon]');
+            for (var k = 0; k < icons.length; k++) icons[k].src = data.icon;
+        }
+        if (data.invite) {
+            var links = document.querySelectorAll('.js-discord');
+            for (var l = 0; l < links.length; l++) links[l].href = data.invite;
+        }
+    }
+
+    function initDiscord() {
+        if (!document.querySelector('[data-discord-online], [data-discord-members], [data-discord-icon]')) return;
+        var settled = false;
+
+        function direct() {
+            if (settled) return;
+            fetch('https://discord.com/api/v9/invites/vUMqUtwMyd?with_counts=true&with_expiration=true', { cache: 'no-store' })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (j) {
+                    if (settled || !j) return;
+                    var guild = j.guild || {};
+                    settled = true;
+                    paintDiscord({
+                        online: j.approximate_presence_count,
+                        members: j.approximate_member_count,
+                        icon: guild.id && guild.icon ? 'https://cdn.discordapp.com/icons/' + guild.id + '/' + guild.icon + '.png?size=128' : '',
+                        invite: 'https://discord.gg/vUMqUtwMyd'
+                    });
+                })
+                .catch(function () {});
+        }
+
+        fetch('/api/discord', { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) {
+                if (j && typeof j.online === 'number' && typeof j.members === 'number') {
+                    settled = true;
+                    paintDiscord(j);
+                } else {
+                    direct();
+                }
+            })
+            .catch(direct);
+
+        document.addEventListener('xenox:lang', function () { if (discordData) paintDiscord(discordData); });
+    }
+
+    /* ---------- Live giveaway ---------- */
+    var GW = { data: null, offset: 0, timer: null, expired: false };
+
+    function gwEscape(str) {
+        return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function gwPad(n) { return n < 10 ? '0' + n : String(n); }
+
+    function gwPaintHistory(history) {
+        var box = document.getElementById('gwHistory');
+        if (!box) return;
+        var list = Array.isArray(history) ? history : [];
+        if (!list.length) {
+            box.innerHTML = '<div class="gw-history-empty">' + gwEscape(window.XENOX_T('gw.history.empty')) + '</div>';
+            return;
+        }
+        box.innerHTML = list.map(function (item) {
+            var when = item.endedAt ? new Date(item.endedAt) : null;
+            var dateText = when ? when.toLocaleDateString(current === 'en' ? 'en-GB' : 'tr-TR', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+            return '<article class="gw-history-item">' +
+                '<div class="gw-history-main"><b>' + gwEscape(item.title || '—') + '</b><span>' + gwEscape(item.prize || '') + '</span></div>' +
+                '<div class="gw-history-meta"><small>' + gwEscape(window.XENOX_T('gw.history.winner')) + '</small><b>' + gwEscape(item.winner || '—') + '</b></div>' +
+                '<time>' + gwEscape(dateText) + '</time>' +
+                '</article>';
+        }).join('');
+    }
+
+    function gwPaint(payload) {
+        GW.data = payload || null;
+        if (payload && typeof payload.serverNow === 'number') GW.offset = payload.serverNow - Date.now();
+        var gw = payload && payload.giveaway;
+        var sections = document.querySelectorAll('.js-giveaway');
+
+        for (var i = 0; i < sections.length; i++) {
+            var sec = sections[i];
+            var live = !!(gw && gw.status === 'live');
+            var hasWinner = !!(gw && gw.winner && gw.winner.name);
+            sec.classList.toggle('is-empty', !live);
+            sec.classList.toggle('is-ended', !!gw && gw.status !== 'live');
+
+            var title = sec.querySelector('.gw-title');
+            var prize = sec.querySelector('.gw-prize');
+            var desc = sec.querySelector('.gw-desc');
+            var liveTag = sec.querySelector('.gw-live');
+
+            if (title && gw) title.textContent = gw.title || window.XENOX_T('gw.loading');
+            if (prize && gw) prize.textContent = gw.prize || '';
+            if (desc && gw) desc.textContent = gw.description || '';
+            if (liveTag && gw) {
+                var label = liveTag.querySelector('span[data-i18n]');
+                if (label) label.textContent = window.XENOX_T('gw.live');
+            }
+
+            var joined = sec.querySelectorAll('[data-gw-participants]');
+            for (var j = 0; j < joined.length; j++) joined[j].textContent = fmtInt(gw ? gw.participants : 0);
+
+            var win = sec.querySelector('.gw-winner');
+            if (win) {
+                win.hidden = !hasWinner;
+                if (hasWinner) win.innerHTML = '<span>' + gwEscape(window.XENOX_T('gw.winner')) + ':</span> <b>' + gwEscape(gw.winner.name) + '</b>';
+            }
+        }
+
+        gwPaintHistory(payload && payload.history);
+        gwStartTimer();
+    }
+
+    function gwStartTimer() {
+        if (GW.timer) clearInterval(GW.timer);
+        function tick() {
+            var gw = GW.data && GW.data.giveaway;
+            var remaining = 0;
+            if (gw && gw.endsAt) remaining = Number(gw.endsAt) - (Date.now() + GW.offset);
+            if (remaining < 0) remaining = 0;
+            var parts = {
+                d: Math.floor(remaining / 86400000),
+                h: Math.floor((remaining % 86400000) / 3600000),
+                m: Math.floor((remaining % 3600000) / 60000),
+                s: Math.floor((remaining % 60000) / 1000)
+            };
+            var sections = document.querySelectorAll('.js-giveaway');
+            for (var i = 0; i < sections.length; i++) {
+                var units = sections[i].querySelectorAll('[data-gw-unit]');
+                for (var j = 0; j < units.length; j++) {
+                    var key = units[j].getAttribute('data-gw-unit');
+                    units[j].textContent = gwPad(parts[key] || 0);
+                }
+            }
+            if (remaining <= 0 && gw && gw.status === 'live' && !GW.expired) {
+                GW.expired = true;
+                gwLoad();
+            }
+        }
+        tick();
+        GW.timer = setInterval(tick, 1000);
+    }
+
+    function gwLoad() {
+        if (!document.querySelector('.js-giveaway') && !document.getElementById('gwHistory')) return;
+        fetch('/api/giveaway', { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) { if (j) { GW.expired = false; gwPaint(j); } })
+            .catch(function () {});
+    }
+
+    function initGiveaway() {
+        gwLoad();
+        setInterval(gwLoad, 45000);
+        document.addEventListener('xenox:lang', function () { if (GW.data) gwPaint(GW.data); });
+
+        var form = document.getElementById('gwJoinForm');
+        if (!form) return;
+        var input = document.getElementById('gwName');
+        var statusBox = document.getElementById('gwFormStatus');
+        var submit = form.querySelector('button[type="submit"]');
+        var statusKey = '';
+
+        function showStatus(key, ok) {
+            statusKey = key;
+            if (!statusBox) return;
+            statusBox.hidden = !key;
+            statusBox.textContent = key ? window.XENOX_T(key) : '';
+            statusBox.classList.toggle('ok', !!ok);
+        }
+
+        document.addEventListener('xenox:lang', function () {
+            if (statusKey) showStatus(statusKey, statusBox && statusBox.classList.contains('ok'));
+        });
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = (input && input.value ? input.value : '').trim();
+            if (name.length < 2) {
+                showStatus('gw.form.error', false);
+                if (input) input.focus();
+                return;
+            }
+            if (submit) { submit.disabled = true; submit.classList.add('is-busy'); }
+            fetch('/api/giveaway/join', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: name })
+            })
+                .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }).catch(function () { return { ok: r.ok, body: {} }; }); })
+                .then(function (res) {
+                    if (res.ok && res.body && res.body.ok) {
+                        showStatus(res.body.duplicate ? 'gw.form.duplicate' : 'gw.form.success', true);
+                        if (res.body.participants != null) {
+                            var nodes = document.querySelectorAll('[data-gw-participants]');
+                            for (var i = 0; i < nodes.length; i++) nodes[i].textContent = fmtInt(res.body.participants);
+                        }
+                        form.reset();
+                    } else {
+                        var msg = res.body && res.body.error ? res.body.error : window.XENOX_T('gw.form.error');
+                        if (statusBox) { statusKey = ''; statusBox.hidden = false; statusBox.textContent = msg; statusBox.classList.remove('ok'); }
+                    }
+                })
+                .catch(function () { showStatus('gw.form.error', false); })
+                .then(function () { if (submit) { submit.disabled = false; submit.classList.remove('is-busy'); } });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFX);
+    } else {
+        initFX();
+    }
+})();
