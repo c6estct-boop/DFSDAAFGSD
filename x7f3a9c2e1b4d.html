@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XENOX CONTROL DECK — Admin</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#060608">
+<link rel="icon" type="image/png" href="logo-mark.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060608; --panel:#0c0c10; --panel-2:#101017;
+  --text:#f6f6f8; --muted:rgba(246,246,248,.6); --muted-2:rgba(246,246,248,.36);
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.2);
+  --accent:#ff2d3f; --accent-2:#ff8a76; --accent-ink:#140205;
+  --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+  --display:'Space Grotesk','Montserrat',sans-serif; --body:'Inter',sans-serif;
+  --shadow:0 30px 80px -40px rgba(0,0,0,.9);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{
+  background:
+    radial-gradient(1000px 600px at 50% -14%, rgba(255,45,63,.16), transparent 66%),
+    radial-gradient(700px 480px at 100% 8%, rgba(255,138,118,.06), transparent 70%),
+    var(--bg);
+  color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased;
+  padding:22px clamp(12px,3.4vw,40px) 60px;
+}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font-family:inherit;color:inherit}
+button{cursor:pointer}
+input,textarea,select{
+  width:100%;background:var(--panel-2);border:1px solid var(--line);
+  border-radius:11px;padding:11px 13px;font-size:13px;outline:none;transition:.18s;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,45,63,.13)}
+textarea{min-height:90px;resize:vertical;line-height:1.6}
+label{display:block;font-family:var(--display);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted-2);margin-bottom:7px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em}
+small{color:var(--muted-2)}
+
+/* ---------- topbar ---------- */
+.topbar{width:min(1460px,100%);margin:0 auto 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center}
+.brand img{height:34px;width:auto;display:block}
+.crumb{font-family:var(--display);font-size:9px;font-weight:700;letter-spacing:2.4px;color:var(--muted-2);border-left:1px solid var(--line-2);padding-left:14px}
+.spacer{flex:1}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-family:var(--display);font-size:9px;font-weight:700;letter-spacing:1.6px;color:var(--muted)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 15px;border:1px solid var(--line-2);border-radius:10px;background:transparent;color:var(--text);font-family:var(--display);font-size:9.5px;font-weight:700;letter-spacing:1.3px;transition:.2s}
+.btn:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.35)}
+.btn.primary{background:linear-gradient(120deg,var(--accent),#e01f30);border-color:transparent;color:#fff;box-shadow:0 12px 34px -14px rgba(255,45,63,.7)}
+.btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn.danger{border-color:rgba(248,113,113,.4);color:#fca5a5}
+.btn.sm{height:32px;padding:0 11px;font-size:8.5px}
+.icon-btn{width:38px;height:38px;padding:0;display:grid;place-items:center}
+
+/* ---------- layout ---------- */
+.deck{width:min(1460px,100%);margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:16px;align-items:start}
+.side{position:sticky;top:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));padding:12px;box-shadow:var(--shadow)}
+.side .nav{display:grid;gap:4px}
+.side .nav button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:1.3px;text-align:left;transition:.18s}
+.side .nav button svg{width:16px;height:16px;flex:none;opacity:.8}
+.side .nav button:hover{color:var(--text);background:rgba(255,255,255,.045)}
+.side .nav button.active{color:#fff;background:linear-gradient(90deg,rgba(255,45,63,.22),rgba(255,45,63,.06));box-shadow:inset 0 0 0 1px rgba(255,45,63,.35)}
+.side .nav button.active svg{opacity:1;color:var(--accent-2)}
+.side .side-card{margin-top:12px;border:1px solid var(--line);border-radius:13px;padding:12px;background:rgba(255,255,255,.02)}
+.side .side-card b{display:block;font-family:var(--display);font-size:10px;letter-spacing:1.2px;margin-bottom:4px}
+.side .side-card small{display:block;font-size:10px;line-height:1.6}
+.side .side-card .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:9px;overflow:hidden}
+.side .side-card .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s}
+
+.main{min-width:0;display:grid;gap:14px}
+.panel{display:none;gap:14px}
+.panel.active{display:grid}
+.panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:2px}
+.panel-head h1{font-size:clamp(24px,3vw,38px);line-height:1;letter-spacing:-.03em}
+.panel-head p{color:var(--muted);font-size:12.5px;margin-top:8px;max-width:640px;line-height:1.7}
+.card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(165deg,rgba(255,255,255,.035),rgba(255,255,255,.01));padding:18px}
+.card h3{font-size:13px;letter-spacing:.4px;margin-bottom:4px}
+.card .hint{font-size:11px;color:var(--muted-2);line-height:1.6;margin-top:4px}
+
+/* ---------- overview ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{border:1px solid var(--line);border-radius:15px;padding:16px 18px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.stat small{display:block;font-family:var(--display);font-size:8.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.stat b{display:block;margin-top:8px;font-family:var(--display);font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;background:linear-gradient(100deg,#fff,#ffb3a8 45%,#ff2d3f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.02);text-align:left;transition:.2s}
+.quick button:hover{border-color:rgba(255,45,63,.45);background:rgba(255,45,63,.06);transform:translateY(-2px)}
+.quick b{font-family:var(--display);font-size:11px;letter-spacing:1px}
+.quick small{font-size:10.5px;line-height:1.5}
+
+/* ---------- uploaders ---------- */
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.slot{border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.02);overflow:hidden;transition:.2s}
+.slot:hover{border-color:rgba(255,255,255,.24)}
+.slot .thumb{position:relative;height:150px;display:grid;place-items:center;background:
+  linear-gradient(45deg,rgba(255,255,255,.035) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.035) 75%) 0 0/16px 16px,
+  linear-gradient(45deg,rgba(255,255,255,.035) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.035) 75%) 8px 8px/16px 16px,
+  #08080c;overflow:hidden}
+.slot .thumb img{max-width:88%;max-height:82%;object-fit:contain;display:block}
+.slot .thumb .empty{font-family:var(--display);font-size:9px;letter-spacing:1.6px;color:var(--muted-2)}
+.slot .meta{padding:12px 13px 13px;display:grid;gap:8px}
+.slot .meta header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.slot .meta b{font-family:var(--display);font-size:10px;letter-spacing:.6px}
+.slot .meta code{font-size:9px;color:var(--muted-2);background:rgba(255,255,255,.05);padding:2px 6px;border-radius:5px}
+.slot .meta small{font-size:9.5px}
+.slot .actions{display:flex;gap:6px;flex-wrap:wrap}
+.slot.dragover{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,45,63,.18)}
+.slot .thumb .zoom{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border:1px solid var(--line-2);border-radius:8px;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;opacity:0;transition:.2s}
+.slot:hover .thumb .zoom{opacity:1}
+
+/* ---------- announcements ---------- */
+.ann-list{display:grid;gap:8px}
+.ann-row{display:flex;gap:8px;align-items:center}
+.ann-row .num{width:26px;flex:none;text-align:center;font-family:var(--display);font-size:10px;color:var(--muted-2)}
+.ann-row input{flex:1}
+.ann-row .mini{width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:8px;background:transparent;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.ann-row .mini:hover{color:#fff;border-color:var(--line-2)}
+.range{display:flex;align-items:center;gap:12px}
+.range input[type=range]{flex:1;accent-color:var(--accent);padding:0;background:none;border:0;box-shadow:none}
+.range b{font-family:var(--display);font-size:13px;min-width:38px;text-align:right}
+
+/* ---------- pricing editor ---------- */
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.price-col{border:1px solid var(--line);border-radius:13px;padding:12px;background:rgba(255,255,255,.02);display:grid;gap:8px;align-content:start}
+.price-col header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price-col header b{font-family:var(--display);font-size:10px;letter-spacing:1.2px}
+.price-col header button{width:26px;height:26px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);font-size:14px;line-height:1}
+.price-col header button:hover{color:#fff;border-color:var(--line-2)}
+.price-row{display:grid;grid-template-columns:1fr 82px 26px;gap:6px;align-items:center}
+.price-row input{padding:8px 9px;font-size:11.5px;border-radius:8px}
+.price-row .del{width:26px;height:26px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted-2);font-size:11px}
+.price-row .del:hover{color:#fca5a5;border-color:rgba(248,113,113,.4)}
+.price-empty{font-size:10px;color:var(--muted-2);padding:4px 0}
+
+/* ---------- forms ---------- */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1/-1}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.switch .lbl b{display:block;font-family:var(--display);font-size:10.5px;letter-spacing:.4px}
+.switch .lbl small{display:block;margin-top:3px;font-size:10px}
+.toggle{position:relative;width:44px;height:24px;flex:none;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid var(--line);transition:.2s}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on{background:var(--accent);border-color:var(--accent)}
+.toggle.on::after{left:22px}
+
+/* ---------- content editor / export ---------- */
+.code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.65;min-height:340px;background:#08080c;border-color:var(--line);white-space:pre}
+.export-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.export-card{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.02)}
+.export-card b{font-family:var(--display);font-size:11px;letter-spacing:.8px}
+.export-card small{font-size:10.5px;line-height:1.6}
+.note{border:1px solid rgba(251,191,36,.28);background:rgba(251,191,36,.07);border-radius:12px;padding:12px 14px;font-size:11.5px;line-height:1.7;color:#fde68a}
+.ok-note{border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.07);color:#a7f3d0}
+
+/* ---------- login ---------- */
+.login-wrap{min-height:calc(100vh - 60px);display:grid;place-items:center;padding:20px 0}
+.login-card{width:min(420px,100%);border:1px solid var(--line);border-radius:22px;background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.012));padding:30px 26px;box-shadow:var(--shadow)}
+.login-card .logo{height:58px;width:auto;margin:0 auto 18px;display:block}
+.login-card h1{font-size:26px;text-align:center;letter-spacing:-.03em}
+.login-card .sub{text-align:center;color:var(--muted);font-size:11.5px;margin-top:8px;line-height:1.6}
+.login-card .stack{display:grid;gap:12px;margin-top:22px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:64px}
+.pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted-2);font-family:var(--display);font-size:8.5px;font-weight:700;letter-spacing:1.2px;padding:6px}
+.login-note{margin-top:14px;font-size:10px;line-height:1.6;color:var(--muted-2);text-align:center}
+.err{color:#fca5a5;font-size:11px;min-height:16px;text-align:center}
+
+/* ---------- misc ---------- */
+.toast{position:fixed;right:18px;bottom:18px;z-index:9999;max-width:340px;padding:12px 16px;border-radius:12px;border:1px solid var(--line-2);background:#111116;color:#fff;font-size:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:none}
+.lightbox{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.86);display:grid;place-items:center;padding:30px;backdrop-filter:blur(8px)}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.8)}
+.lightbox button{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:#111;color:#fff;font-size:18px}
+.footer{width:min(1460px,100%);margin:26px auto 0;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted-2)}
+.footer b{font-family:var(--display);letter-spacing:1.2px}
+
+@media (max-width:980px){
+  .deck{grid-template-columns:1fr}
+  .side{position:static;border-radius:15px;padding:8px}
+  .side .nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:4px}
+  .side .nav button{width:auto;white-space:nowrap;padding:8px 11px}
+  .side .side-card{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .quick{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .export-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr 1fr}
+  .panel-head h1{font-size:22px}
+  .topbar .crumb{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div class="login-wrap" id="loginView">
+  <form class="login-card" id="loginForm" onsubmit="return doLogin(event)" autocomplete="off">
+    <img class="logo" src="logo-mark.png?v=4" alt="XENOX SOFTWARE">
+    <h1>CONTROL DECK</h1>
+    <p class="sub">Enter the administrator password to manage products, images and site content.</p>
+    <div class="stack">
+      <div>
+        <label for="adminPassword">ADMINISTRATOR PASSWORD</label>
+        <div class="pw-wrap">
+          <input class="input" type="password" id="adminPassword" placeholder="••••••••••••" required autocomplete="current-password">
+          <button class="pw-toggle" type="button" onclick="togglePw()">SHOW</button>
+        </div>
+      </div>
+      <div class="err" id="loginErr"></div>
+      <button class="btn primary" type="submit" style="height:44px">UNLOCK PANEL</button>
+    </div>
+    <p class="login-note">Authorized access only. This panel controls the public XENOX site content.</p>
+  </form>
+</div>
+
+<!-- ================= DECK ================= -->
+<div id="deckView" hidden>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="logo-mark.png?v=4" alt="XENOX SOFTWARE"></a>
+    <span class="crumb">CONTROL DECK / ADMIN</span>
+    <span class="spacer"></span>
+    <span class="badge"><span class="dot"></span><span id="saveState">ALL CHANGES SAVED</span></span>
+    <button class="btn ghost" type="button" onclick="window.open('index.html','_blank')">VIEW SITE ↗</button>
+    <button class="btn" type="button" onclick="downloadContent()">DOWNLOAD content.js</button>
+    <button class="btn danger" type="button" onclick="logout()">LOG OUT</button>
+  </header>
+
+  <div class="deck">
+    <aside class="side">
+      <nav class="nav" aria-label="Admin sections">
+        <button type="button" class="active" data-panel="overview" onclick="showPanel('overview')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Overview
+        </button>
+        <button type="button" data-panel="products" onclick="showPanel('products')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8.5 12 3 3 8.5 12 14l9-5.5Z"/><path d="M3 8.5V16l9 5 9-5V8.5"/><path d="M12 14v7"/></svg>
+          Products &amp; Images
+        </button>
+        <button type="button" data-panel="images" onclick="showPanel('images')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 16-5-5-9 9"/></svg>
+          Media Library
+        </button>
+        <button type="button" data-panel="announcements" onclick="showPanel('announcements')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4a2 2 0 0 0 2 2h2l7 4V4L8 8H6a2 2 0 0 0-2 2Z"/><path d="M18 8a5 5 0 0 1 0 8"/></svg>
+          Announcements
+        </button>
+        <button type="button" data-panel="appearance" onclick="showPanel('appearance')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          Appearance
+        </button>
+        <button type="button" data-panel="content" onclick="showPanel('content')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+          Content JSON
+        </button>
+        <button type="button" data-panel="export" onclick="showPanel('export')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          Export &amp; Import
+        </button>
+        <button type="button" data-panel="security" onclick="showPanel('security')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Security
+        </button>
+      </nav>
+      <div class="side-card">
+        <b>DRAFT STORAGE</b>
+        <small id="sideSize">0 KB used</small>
+        <div class="bar"><i id="sideBar"></i></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- OVERVIEW -->
+      <section class="panel active" data-panel="overview">
+        <div class="panel-head">
+          <div>
+            <h1>OVERVIEW</h1>
+            <p>Everything you change here is saved as a draft in this browser. Download <b>content.js</b> when you are ready to publish it to the live site.</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>PRODUCTS</small><b>3</b></div>
+          <div class="stat"><small>ANNOUNCEMENTS</small><b id="ovAnn">0</b></div>
+          <div class="stat"><small>MEDIA IMAGES</small><b id="ovImg">0</b></div>
+          <div class="stat"><small>DRAFT SIZE</small><b id="ovSize">0 KB</b></div>
+        </div>
+        <div class="quick">
+          <button type="button" onclick="showPanel('products')"><b>CHANGE PRODUCT IMAGES</b><small>Upload new card and detail artwork for VALORANT, CS2 and SPOOF.</small></button>
+          <button type="button" onclick="showPanel('announcements')"><b>UPDATE ANNOUNCEMENTS</b><small>Edit the ticker messages shown on the home page.</small></button>
+          <button type="button" onclick="downloadContent()"><b>EXPORT CONTENT.JS</b><small>Download the generated file and upload it to your hosting.</small></button>
+        </div>
+        <div class="card">
+          <h3>PUBLISHING CHECKLIST</h3>
+          <div class="note" style="margin-top:10px">1. Change images / text here → 2. Press <b>Download content.js</b> → 3. Replace <b>content.js</b> on your hosting (same folder as index.html) → 4. Hard refresh the site (Ctrl+F5).</div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="panel" data-panel="products">
+        <div class="panel-head">
+          <div>
+            <h1>PRODUCTS &amp; IMAGES</h1>
+            <p>Replace the card image and the detail-page image for each product. Uploads are optimised automatically and stored as embedded data in content.js.</p>
+          </div>
+          <button class="btn" type="button" onclick="resetProductImages()">RESET PRODUCT IMAGES</button>
+        </div>
+        <div class="slot-grid" id="productGrid"></div>
+        <div class="card">
+          <h3>HOW PRODUCT IMAGES WORK</h3>
+          <p class="hint">Card images appear on the home page product cards. Detail images are used on each product page and in the hero console preview. Recommended: transparent PNG/WebP, at least 600×600 for cards.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div>
+              <h3>PRICING PLANS</h3>
+              <p class="hint">These boxes are shown on each product page. Add, edit or remove plan rows.</p>
+            </div>
+          </div>
+          <div class="price-grid" id="priceGrid"></div>
+        </div>
+        <div class="card">
+          <h3>GAMEPLAY VIDEOS</h3>
+          <p class="hint">Paste a YouTube link or direct MP4/WebM URL. Leave empty to show “coming soon”.</p>
+          <div class="form-grid" id="videoGrid" style="margin-top:12px">
+            <div>
+              <label for="videoValorant">VALORANT VIDEO</label>
+              <input id="videoValorant" type="url" placeholder="https://youtu.be/…" oninput="setVideo('valorant', this.value)">
+            </div>
+            <div>
+              <label for="videoCs2">CS2 VIDEO</label>
+              <input id="videoCs2" type="url" placeholder="https://youtu.be/…" oninput="setVideo('cs2', this.value)">
+            </div>
+            <div class="full">
+              <label for="videoSpoof">ONECLICK SPOOF VIDEO</label>
+              <input id="videoSpoof" type="url" placeholder="https://youtu.be/…" oninput="setVideo('spoof', this.value)">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA -->
+      <section class="panel" data-panel="images">
+        <div class="panel-head">
+          <div>
+            <h1>MEDIA LIBRARY</h1>
+            <p>All image slots used across the site. Drag a file onto a slot or use the upload button.</p>
+          </div>
+          <button class="btn" type="button" onclick="resetAllImages()">RESET ALL IMAGES</button>
+        </div>
+        <div class="slot-grid" id="imageGrid"></div>
+      </section>
+
+      <!-- ANNOUNCEMENTS -->
+      <section class="panel" data-panel="announcements">
+        <div class="panel-head">
+          <div>
+            <h1>ANNOUNCEMENTS</h1>
+            <p>These messages scroll in the top ticker. Keep them short and punchy.</p>
+          </div>
+          <button class="btn primary" type="button" onclick="addAnnouncement()">+ ADD MESSAGE</button>
+        </div>
+        <div class="card">
+          <div class="ann-list" id="annList"></div>
+        </div>
+        <div class="card">
+          <h3>TICKER SPEED</h3>
+          <div class="range" style="margin-top:12px">
+            <input type="range" id="tickerSpeed" min="10" max="120" step="2" oninput="setSpeed(this.value)">
+            <b id="tickerSpeedVal">48</b>
+          </div>
+          <p class="hint">Lower = faster. 48 is the default.</p>
+        </div>
+        <div class="card">
+          <div class="switch">
+            <div class="lbl"><b>Show the ticker</b><small>Turn the scrolling announcement bar on or off.</small></div>
+            <button class="toggle" type="button" id="tickerToggle" onclick="toggleTicker()"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPEARANCE -->
+      <section class="panel" data-panel="appearance">
+        <div class="panel-head">
+          <div>
+            <h1>APPEARANCE</h1>
+            <p>Default theme, seasonal effects and the seasonal discount sign.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="form-grid">
+            <div>
+              <label for="themeDefault">DEFAULT THEME</label>
+              <select id="themeDefault" onchange="setField('theme_default', this.value)">
+                <option value="classic">Nightfire (red)</option>
+                <option value="mono">Mono (white)</option>
+              </select>
+            </div>
+            <div>
+              <label for="seasonSelect">SEASONAL EFFECT</label>
+              <select id="seasonSelect" onchange="setField('season', this.value)">
+                <option value="none">Auto (by month)</option>
+                <option value="winter">Winter — snow</option>
+                <option value="spring">Spring — petals</option>
+                <option value="summer">Summer — fireflies</option>
+                <option value="autumn">Autumn — leaves</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="discordUrl">DISCORD INVITE URL</label>
+              <input id="discordUrl" type="url" oninput="setField('discord', this.value)">
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="switch">
+            <div class="lbl"><b>Seasonal discount sign</b><small>Shows the wooden sale sign on the home page during winter.</small></div>
+            <button class="toggle" type="button" id="discountToggle" onclick="toggleDiscount()"></button>
+          </div>
+          <div class="form-grid" style="margin-top:12px">
+            <div>
+              <label for="discountTitleIn">SIGN TITLE</label>
+              <input id="discountTitleIn" oninput="setField('discount_text', this.value)" placeholder="Winter Sale!">
+            </div>
+            <div>
+              <label for="discountSubIn">SIGN SUBTITLE</label>
+              <input id="discountSubIn" oninput="setField('discount_sub', this.value)" placeholder="20% off all products">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTENT JSON -->
+      <section class="panel" data-panel="content">
+        <div class="panel-head">
+          <div>
+            <h1>CONTENT JSON</h1>
+            <p>Advanced editor for the full content object. Apply changes only if the JSON is valid.</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" type="button" onclick="formatJson()">FORMAT</button>
+            <button class="btn primary" type="button" onclick="applyJson()">APPLY JSON</button>
+          </div>
+        </div>
+        <textarea class="code" id="jsonEditor" spellcheck="false"></textarea>
+        <div class="err" id="jsonErr" style="text-align:left"></div>
+      </section>
+
+      <!-- EXPORT -->
+      <section class="panel" data-panel="export">
+        <div class="panel-head">
+          <div>
+            <h1>EXPORT &amp; IMPORT</h1>
+            <p>Publish your draft by replacing content.js on the server, or move your content to another browser.</p>
+          </div>
+        </div>
+        <div class="export-grid">
+          <div class="export-card">
+            <b>DOWNLOAD content.js</b>
+            <small>Generates the exact file the site reads. Upload it next to index.html.</small>
+            <button class="btn primary" type="button" onclick="downloadContent()">DOWNLOAD FILE</button>
+          </div>
+          <div class="export-card">
+            <b>COPY CONTENT.JS</b>
+            <small>Copies the generated file to your clipboard.</small>
+            <button class="btn" type="button" onclick="copyContent()">COPY TO CLIPBOARD</button>
+          </div>
+          <div class="export-card">
+            <b>SAVE DRAFT</b>
+            <small>Stores the current content in this browser only.</small>
+            <button class="btn" type="button" onclick="saveDraft(true)">SAVE DRAFT NOW</button>
+          </div>
+          <div class="export-card">
+            <b>IMPORT content.js / JSON</b>
+            <small>Load an existing content file back into the editor.</small>
+            <label class="btn" style="cursor:pointer">CHOOSE FILE<input type="file" accept=".js,.json,application/json,text/javascript" hidden onchange="importFile(this)"></label>
+          </div>
+          <div class="export-card">
+            <b>RESET EVERYTHING</b>
+            <small>Restore factory images and default announcements.</small>
+            <button class="btn danger" type="button" onclick="resetAll()">RESET TO DEFAULTS</button>
+          </div>
+          <div class="export-card">
+            <b>PREVIEW SITE</b>
+            <small>Open the live site in a new tab to check your changes after uploading.</small>
+            <button class="btn" type="button" onclick="window.open('index.html','_blank')">OPEN SITE ↗</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>WHAT GETS EXPORTED</h3>
+          <p class="hint">images · announcements · ticker speed &amp; visibility · theme · season · discount settings · pricing plans · gameplay videos · discord URL. Embedded images are included as data URLs, so the file can be larger than before.</p>
+        </div>
+      </section>
+
+      <!-- SECURITY -->
+      <section class="panel" data-panel="security">
+        <div class="panel-head">
+          <div>
+            <h1>SECURITY</h1>
+            <p>The password is checked in the browser. Change it below; the new password is stored as a SHA-256 hash on this device.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>CHANGE ADMIN PASSWORD</h3>
+          <div class="form-grid" style="margin-top:12px">
+            <div class="full"><label for="pwCurrent">CURRENT PASSWORD</label><input id="pwCurrent" type="password" autocomplete="current-password"></div>
+            <div><label for="pwNew">NEW PASSWORD</label><input id="pwNew" type="password" autocomplete="new-password"></div>
+            <div><label for="pwConfirm">CONFIRM NEW PASSWORD</label><input id="pwConfirm" type="password" autocomplete="new-password"></div>
+          </div>
+          <div class="err" id="pwErr" style="text-align:left"></div>
+          <button class="btn primary" type="button" onclick="changePassword()" style="margin-top:6px">UPDATE PASSWORD</button>
+          <p class="hint">Default password: <b>XENOXADMIN2026</b>. If you forget a custom password, clear this site's localStorage in your browser.</p>
+        </div>
+        <div class="card">
+          <h3>SESSION</h3>
+          <p class="hint">Sessions end when the browser tab is closed. Use the log out button for shared computers.</p>
+          <button class="btn danger" type="button" onclick="logout()" style="margin-top:10px;width:fit-content">LOG OUT NOW</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span><b>XENOX SOFTWARE</b> — CONTROL DECK v3 · 2026</span>
+    <span>Draft autosaves locally · export content.js to publish</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox" hidden onclick="if(event.target===this)closeLightbox()">
+  <button type="button" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" alt="Preview">
+</div>
+
+<script src="content.js?v=6"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ================= constants ================= */
+  var DEFAULT_PASSWORD = 'XENOXADMIN2026';
+  var LS_CONTENT = 'xenox-admin-content-v1';
+  var LS_PW = 'xenox-admin-pw-v1';
+  var SS_AUTH = 'xenox-admin-auth';
+
+  var DEFAULT_IMAGES = {
+    logo: 'logo-mark.png?v=4',
+    hero_logo: 'logo-mark.png?v=4',
+    card_valorant: 'valorant.png',
+    card_cs2: 'cs2-light.png',
+    card_spoof: 'spoof-preview.png',
+    detail_valorant: 'valorant-preview.png',
+    detail_cs2: 'cs2-preview.png',
+    detail_spoof: 'spoof-preview.png'
+  };
+
+  var DEFAULT_ANNOUNCEMENTS = [
+    'Welcome to XENOX SOFTWARE — instant delivery on every product.',
+    'VALORANT EXTERNAL and CS2 EXTERNAL are in stock. Order now via Discord.',
+    'ONECLICK SPOOF is in stock — one-click fix for HWID issues.',
+    'New season sale: exclusive 20% discount code on Discord.',
+    'discord.gg/vUMqUtwMyd'
+  ];
+
+  var SLOTS = [
+    { key: 'logo', label: 'Site logo', group: 'brand', desc: 'Navbar, favicon and footer' },
+    { key: 'hero_logo', label: 'Hero logo', group: 'brand', desc: 'Large hero brand mark' },
+    { key: 'card_valorant', label: 'VALORANT — card', group: 'product', desc: 'Home product card', product: 'VALORANT', detail: 'detail_valorant' },
+    { key: 'card_cs2', label: 'CS2 — card', group: 'product', desc: 'Home product card', product: 'CS2', detail: 'detail_cs2' },
+    { key: 'card_spoof', label: 'ONECLICK SPOOF — card', group: 'product', desc: 'Home product card', product: 'SPOOF', detail: 'detail_spoof' },
+    { key: 'detail_valorant', label: 'VALORANT — detail', group: 'detail', desc: 'Product page preview', product: 'VALORANT', card: 'card_valorant' },
+    { key: 'detail_cs2', label: 'CS2 — detail', group: 'detail', desc: 'Product page preview', product: 'CS2', card: 'card_cs2' },
+    { key: 'detail_spoof', label: 'ONECLICK SPOOF — detail', group: 'detail', desc: 'Product page preview', product: 'SPOOF', card: 'card_spoof' }
+  ];
+
+  /* ================= state ================= */
+  var saveTimer = null;
+  var dirty = false;
+
+  function deepCopy(o) { return JSON.parse(JSON.stringify(o)); }
+
+  var DEFAULT_PRICES = {
+    valorant: [{ label: '1 WEEK', value: '$35' }, { label: '1 MONTH', value: '$70' }, { label: 'LIFETIME', value: '$120' }],
+    cs2: [{ label: '1 MONTH', value: '$10' }, { label: 'LIFETIME', value: '$20' }],
+    spoof: [{ label: 'PRICE ON DISCORD', value: 'DM' }]
+  };
+
+  function normalizePrices(input) {
+    var out = {};
+    ['valorant', 'cs2', 'spoof'].forEach(function (k) {
+      var list = input && Array.isArray(input[k]) ? input[k] : DEFAULT_PRICES[k];
+      out[k] = list.map(function (row) {
+        return { label: String((row && row.label) || ''), value: String((row && row.value) || '') };
+      }).filter(function (row) { return row.label || row.value; });
+    });
+    return out;
+  }
+
+  function normalizeVideos(input) {
+    var out = { valorant: '', cs2: '', spoof: '' };
+    if (input && typeof input === 'object') {
+      Object.keys(out).forEach(function (k) {
+        if (typeof input[k] === 'string' && /^https?:\/\//i.test(input[k].trim())) out[k] = input[k].trim().slice(0, 300);
+      });
+    }
+    return out;
+  }
+
+  function normalize(raw) {
+    raw = raw || {};
+    var images = {};
+    Object.keys(DEFAULT_IMAGES).forEach(function (k) {
+      var v = raw.images && raw.images[k];
+      images[k] = typeof v === 'string' && v ? v : DEFAULT_IMAGES[k];
+    });
+    var anns = Array.isArray(raw.announcements) ? raw.announcements.filter(function (x) { return typeof x === 'string'; }) : DEFAULT_ANNOUNCEMENTS.slice();
+    if (!anns.length) anns = DEFAULT_ANNOUNCEMENTS.slice();
+    var out = {
+      images: images,
+      announcements: anns,
+      ticker_speed: Math.min(120, Math.max(10, Number(raw.ticker_speed) || 48)),
+      ticker_enabled: raw.ticker_enabled !== false,
+      theme_default: raw.theme_default === 'mono' ? 'mono' : 'classic',
+      season: ['none', 'winter', 'spring', 'summer', 'autumn'].indexOf(raw.season) >= 0 ? raw.season : 'none',
+      discount_sign: !!raw.discount_sign,
+      discount_text: typeof raw.discount_text === 'string' && raw.discount_text ? raw.discount_text : 'Winter Sale!',
+      discount_sub: typeof raw.discount_sub === 'string' && raw.discount_sub ? raw.discount_sub : '20% off all products',
+      prices: normalizePrices(raw.prices),
+      videos: normalizeVideos(raw.videos),
+      discord: typeof raw.discord === 'string' && raw.discord ? raw.discord : 'https://discord.gg/vUMqUtwMyd'
+    };
+    // Keep any future/unknown fields from an imported file so exporting never drops data.
+    Object.keys(raw).forEach(function (k) {
+      if (!(k in out) && k !== 'maintenance') out[k] = raw[k];
+    });
+    return out;
+  }
+
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(LS_CONTENT);
+      if (saved) return normalize(JSON.parse(saved));
+    } catch (e) {}
+    return normalize(window.SITE_CONTENT || {});
+  }
+
+  var state = loadState();
+
+  function saveDraft(force) {
+    try {
+      localStorage.setItem(LS_CONTENT, JSON.stringify(state));
+      setSaveState('DRAFT SAVED ' + new Date().toLocaleTimeString());
+      if (force) toast('Draft saved in this browser');
+      updateSide();
+    } catch (e) {
+      setSaveState('STORAGE FULL');
+      toast('Draft could not be saved: browser storage is full');
+    }
+  }
+
+  function markDirty() {
+    dirty = true;
+    setSaveState('UNSAVED CHANGES');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { saveDraft(false); }, 500);
+    updateSide();
+  }
+
+  function setSaveState(t) {
+    var el = document.getElementById('saveState');
+    if (el) el.textContent = t;
+  }
+
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t.__timer);
+    t.__timer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  /* ================= auth ================= */
+  function getHash() { try { return localStorage.getItem(LS_PW) || ''; } catch (e) { return ''; } }
+
+  function sha256(text) {
+    if (!window.crypto || !crypto.subtle) return Promise.resolve('');
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    });
+  }
+
+  window.togglePw = function () {
+    var input = document.getElementById('adminPassword');
+    input.type = input.type === 'password' ? 'text' : 'password';
+  };
+
+  window.doLogin = function (e) {
+    if (e) e.preventDefault();
+    var val = document.getElementById('adminPassword').value;
+    var stored = getHash();
+    var promise = stored ? sha256(val).then(function (h) { return h === stored; }) : Promise.resolve(val === DEFAULT_PASSWORD);
+    return promise.then(function (ok) {
+      if (!ok) {
+        document.getElementById('loginErr').textContent = 'Wrong password. Try again.';
+        document.getElementById('adminPassword').select();
+        return false;
+      }
+      sessionStorage.setItem(SS_AUTH, '1');
+      enterDeck();
+      return false;
+    });
+  };
+
+  window.logout = function () {
+    try { sessionStorage.removeItem(SS_AUTH); } catch (e) {}
+    document.getElementById('deckView').hidden = true;
+    document.getElementById('loginView').hidden = false;
+    document.getElementById('adminPassword').value = '';
+    document.getElementById('loginErr').textContent = '';
+  };
+
+  function enterDeck() {
+    document.getElementById('loginView').hidden = true;
+    document.getElementById('deckView').hidden = false;
+    renderAll();
+  }
+
+  /* ================= navigation ================= */
+  window.showPanel = function (name) {
+    var panels = document.querySelectorAll('.panel');
+    Array.prototype.forEach.call(panels, function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === name); });
+    var btns = document.querySelectorAll('.side .nav button');
+    Array.prototype.forEach.call(btns, function (b) { b.classList.toggle('active', b.getAttribute('data-panel') === name); });
+    if (name === 'content') syncJsonEditor();
+    if (name === 'overview') renderOverview();
+  };
+
+  /* ================= images ================= */
+  function isDataUrl(src) { return typeof src === 'string' && src.indexOf('data:') === 0; }
+
+  function humanSize(str) {
+    var bytes = isDataUrl(str) ? Math.round((str.length - str.indexOf(',') - 1) * 0.75) : 0;
+    if (!bytes) return 'default file';
+    if (bytes > 1024 * 1024) return (bytes / 1024 / 1024).toFixed(2) + ' MB';
+    return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+  }
+
+  function slotMarkup(slot) {
+    var src = state.images[slot.key] || '';
+    return '' +
+      '<div class="slot" data-slot="' + slot.key + '">' +
+        '<div class="thumb">' +
+          (src ? '<img src="' + src + '" alt="' + slot.label + '">' : '<span class="empty">NO IMAGE</span>') +
+          (src ? '<button class="zoom" type="button" title="Preview" onclick="previewImage(\'' + slot.key + '\')">⤢</button>' : '') +
+        '</div>' +
+        '<div class="meta">' +
+          '<header><b>' + slot.label + '</b><code>' + slot.key + '</code></header>' +
+          '<small>' + (isDataUrl(src) ? humanSize(src) + ' · embedded upload' : (slot.desc || 'Default asset')) + '</small>' +
+          '<div class="actions">' +
+            '<label class="btn sm" style="cursor:pointer">UPLOAD<input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden onchange="uploadSlot(this,\'' + slot.key + '\')"></label>' +
+            '<button class="btn sm ghost" type="button" onclick="resetSlot(\'' + slot.key + '\')">RESET</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderSlots(containerId, filter) {
+    var el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = SLOTS.filter(filter).map(slotMarkup).join('');
+    bindDrops(el);
+  }
+
+  function bindDrops(container) {
+    Array.prototype.forEach.call(container.querySelectorAll('.slot'), function (slot) {
+      var key = slot.getAttribute('data-slot');
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        slot.addEventListener(ev, function (e) { e.preventDefault(); slot.classList.add('dragover'); });
+      });
+      ['dragleave', 'drop'].forEach(function (ev) {
+        slot.addEventListener(ev, function (e) { e.preventDefault(); slot.classList.remove('dragover'); });
+      });
+      slot.addEventListener('drop', function (e) {
+        var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleFile(file, key);
+      });
+    });
+  }
+
+  function uploadSlot(input, key) {
+    var file = input.files && input.files[0];
+    if (file) handleFile(file, key);
+    input.value = '';
+  }
+  window.uploadSlot = uploadSlot;
+
+  function handleFile(file, key) {
+    if (!/^image\//.test(file.type)) { toast('Please choose an image file'); return; }
+    if (file.size > 12 * 1024 * 1024) { toast('Image is too large (max 12 MB)'); return; }
+    compressImage(file, key).then(function (dataUrl) {
+      state.images[key] = dataUrl;
+      markDirty();
+      renderAll();
+      toast('Image updated — remember to export content.js');
+    }).catch(function () {
+      toast('Could not read this image');
+    });
+  }
+
+  function compressImage(file, key) {
+    var maxDim = key === 'logo' || key === 'hero_logo' ? 900 : 1400;
+    var quality = key === 'logo' || key === 'hero_logo' ? 0.94 : 0.87;
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = reject;
+        img.onload = function () {
+          var w = img.naturalWidth, h = img.naturalHeight;
+          var scale = Math.min(1, maxDim / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale));
+          var ch = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = cw; canvas.height = ch;
+          var ctx = canvas.getContext('2d');
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, cw, ch);
+          var out = canvas.toDataURL('image/webp', quality);
+          if (!out || out.indexOf('data:image/webp') !== 0) out = canvas.toDataURL('image/png');
+          resolve(out);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window.resetSlot = function (key) {
+    state.images[key] = DEFAULT_IMAGES[key];
+    markDirty();
+    renderAll();
+    toast('Image reset to default');
+  };
+
+  window.resetProductImages = function () {
+    ['card_valorant', 'card_cs2', 'card_spoof', 'detail_valorant', 'detail_cs2', 'detail_spoof'].forEach(function (k) { state.images[k] = DEFAULT_IMAGES[k]; });
+    markDirty();
+    renderAll();
+    toast('Product images reset');
+  };
+
+  window.resetAllImages = function () {
+    Object.keys(DEFAULT_IMAGES).forEach(function (k) { state.images[k] = DEFAULT_IMAGES[k]; });
+    markDirty();
+    renderAll();
+    toast('All images reset to defaults');
+  };
+
+  window.previewImage = function (key) {
+    var src = state.images[key];
+    if (!src) return;
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').hidden = false;
+  };
+  window.closeLightbox = function () { document.getElementById('lightbox').hidden = true; };
+
+  /* ================= announcements ================= */
+  function renderAnnouncements() {
+    var list = document.getElementById('annList');
+    list.innerHTML = state.announcements.map(function (text, i) {
+      return '' +
+        '<div class="ann-row">' +
+          '<span class="num">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<input value="' + escapeAttr(text) + '" oninput="editAnnouncement(' + i + ', this.value)" maxlength="180">' +
+          '<button class="mini" type="button" title="Move up" onclick="moveAnnouncement(' + i + ',-1)">↑</button>' +
+          '<button class="mini" type="button" title="Move down" onclick="moveAnnouncement(' + i + ',1)">↓</button>' +
+          '<button class="mini" type="button" title="Delete" onclick="removeAnnouncement(' + i + ')">✕</button>' +
+        '</div>';
+    }).join('');
+    var speed = document.getElementById('tickerSpeed');
+    speed.value = state.ticker_speed;
+    document.getElementById('tickerSpeedVal').textContent = state.ticker_speed;
+    var tick = document.getElementById('tickerToggle');
+    if (tick) tick.classList.toggle('on', state.ticker_enabled !== false);
+  }
+
+  function escapeAttr(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  window.editAnnouncement = function (i, v) { state.announcements[i] = v; markDirty(); };
+  window.addAnnouncement = function () { state.announcements.push('New announcement'); markDirty(); renderAnnouncements(); };
+  window.removeAnnouncement = function (i) { state.announcements.splice(i, 1); markDirty(); renderAnnouncements(); };
+  window.moveAnnouncement = function (i, dir) {
+    var j = i + dir;
+    if (j < 0 || j >= state.announcements.length) return;
+    var tmp = state.announcements[i];
+    state.announcements[i] = state.announcements[j];
+    state.announcements[j] = tmp;
+    markDirty();
+    renderAnnouncements();
+  };
+  window.setSpeed = function (v) {
+    state.ticker_speed = Number(v) || 48;
+    document.getElementById('tickerSpeedVal').textContent = state.ticker_speed;
+    markDirty();
+  };
+
+  window.toggleTicker = function () {
+    state.ticker_enabled = state.ticker_enabled === false ? true : false;
+    document.getElementById('tickerToggle').classList.toggle('on', state.ticker_enabled !== false);
+    markDirty();
+  };
+
+  /* ================= pricing & videos ================= */
+  var PRICE_META = [
+    { key: 'valorant', label: 'VALORANT' },
+    { key: 'cs2', label: 'CS2' },
+    { key: 'spoof', label: 'ONECLICK SPOOF' }
+  ];
+
+  function renderPricing() {
+    var grid = document.getElementById('priceGrid');
+    if (!grid) return;
+    grid.innerHTML = PRICE_META.map(function (p) {
+      var rows = (state.prices && state.prices[p.key]) || [];
+      return '' +
+        '<div class="price-col" data-price="' + p.key + '">' +
+          '<header><b>' + p.label + '</b><button type="button" title="Add plan" onclick="addPriceRow(\'' + p.key + '\')">+</button></header>' +
+          (rows.length ? rows.map(function (row, i) {
+            return '' +
+              '<div class="price-row">' +
+                '<input value="' + escapeAttr(row.label) + '" placeholder="1 MONTH" oninput="editPrice(\'' + p.key + '\',' + i + ',\'label\',this.value)">' +
+                '<input value="' + escapeAttr(row.value) + '" placeholder="$20" oninput="editPrice(\'' + p.key + '\',' + i + ',\'value\',this.value)">' +
+                '<button class="del" type="button" title="Remove" onclick="removePriceRow(\'' + p.key + '\',' + i + ')">✕</button>' +
+              '</div>';
+          }).join('') : '<div class="price-empty">No plans yet — press +</div>') +
+        '</div>';
+    }).join('');
+  }
+
+  window.addPriceRow = function (key) {
+    if (!state.prices[key]) state.prices[key] = [];
+    state.prices[key].push({ label: 'NEW PLAN', value: '$0' });
+    markDirty();
+    renderPricing();
+  };
+
+  window.removePriceRow = function (key, i) {
+    if (!state.prices[key]) return;
+    state.prices[key].splice(i, 1);
+    markDirty();
+    renderPricing();
+  };
+
+  window.editPrice = function (key, i, field, value) {
+    if (!state.prices[key] || !state.prices[key][i]) return;
+    state.prices[key][i][field] = value;
+    markDirty();
+  };
+
+  window.setVideo = function (key, value) {
+    state.videos[key] = String(value || '').trim();
+    markDirty();
+  };
+
+  function renderVideos() {
+    ['valorant', 'cs2', 'spoof'].forEach(function (k) {
+      var el = document.getElementById('video' + k.charAt(0).toUpperCase() + k.slice(1));
+      if (el) el.value = (state.videos && state.videos[k]) || '';
+    });
+  }
+
+  /* ================= appearance ================= */
+  window.setField = function (key, value) {
+    state[key] = value;
+    markDirty();
+    if (key === 'theme_default' || key === 'season') renderOverview();
+    if (key === 'discount_text' || key === 'discount_sub') { /* live fields */ }
+  };
+
+  window.toggleDiscount = function () {
+    state.discount_sign = !state.discount_sign;
+    document.getElementById('discountToggle').classList.toggle('on', state.discount_sign);
+    markDirty();
+  };
+
+  function renderAppearance() {
+    document.getElementById('themeDefault').value = state.theme_default;
+    document.getElementById('seasonSelect').value = state.season;
+    document.getElementById('discordUrl').value = state.discord;
+    document.getElementById('discountToggle').classList.toggle('on', state.discount_sign);
+    document.getElementById('discountTitleIn').value = state.discount_text;
+    document.getElementById('discountSubIn').value = state.discount_sub;
+  }
+
+  /* ================= JSON editor ================= */
+  function syncJsonEditor() {
+    document.getElementById('jsonEditor').value = JSON.stringify(state, null, 2);
+    document.getElementById('jsonErr').textContent = '';
+  }
+
+  window.formatJson = function () {
+    try {
+      var obj = JSON.parse(document.getElementById('jsonEditor').value);
+      document.getElementById('jsonEditor').value = JSON.stringify(obj, null, 2);
+      document.getElementById('jsonErr').textContent = '';
+    } catch (e) {
+      document.getElementById('jsonErr').textContent = 'Invalid JSON: ' + e.message;
+    }
+  };
+
+  window.applyJson = function () {
+    try {
+      var obj = JSON.parse(document.getElementById('jsonEditor').value);
+      state = normalize(obj);
+      markDirty();
+      renderAll();
+      toast('JSON applied to the draft');
+    } catch (e) {
+      document.getElementById('jsonErr').textContent = 'Invalid JSON: ' + e.message;
+    }
+  };
+
+  /* ================= export / import ================= */
+  function buildContentJS() {
+    var data = deepCopy(state);
+    return '/* XENOX SOFTWARE — site content (generated by admin) */\nwindow.SITE_CONTENT = ' + JSON.stringify(data, null, 4) + ';\n';
+  }
+
+  window.downloadContent = function () {
+    var blob = new Blob([buildContentJS()], { type: 'text/javascript' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'content.js';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+    toast('content.js downloaded — upload it to your hosting');
+  };
+
+  window.copyContent = function () {
+    var text = buildContentJS();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('content.js copied to clipboard'); }, function () { toast('Copy failed — use download instead'); });
+    } else {
+      toast('Clipboard not available — use download instead');
+    }
+  };
+
+  window.importFile = function (input) {
+    var file = input.files && input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || '');
+      try {
+        var obj;
+        if (/^\s*\{/.test(text)) {
+          obj = JSON.parse(text);
+        } else {
+          var start = text.indexOf('{');
+          var end = text.lastIndexOf('}');
+          obj = JSON.parse(text.slice(start, end + 1));
+        }
+        state = normalize(obj);
+        markDirty();
+        renderAll();
+        toast('Content imported');
+      } catch (e) {
+        toast('Could not import: invalid content file');
+      }
+    };
+    reader.readAsText(file);
+    input.value = '';
+  };
+
+  window.resetAll = function () {
+    if (!confirm('Reset all content, images and settings to defaults?')) return;
+    try { localStorage.removeItem(LS_CONTENT); } catch (e) {}
+    state = normalize({});
+    renderAll();
+    markDirty();
+    toast('Everything reset to defaults');
+  };
+
+  /* ================= security ================= */
+  window.changePassword = function () {
+    var current = document.getElementById('pwCurrent').value;
+    var next = document.getElementById('pwNew').value;
+    var confirm = document.getElementById('pwConfirm').value;
+    var err = document.getElementById('pwErr');
+    err.textContent = '';
+    var stored = getHash();
+    var check = stored ? sha256(current).then(function (h) { return h === stored; }) : Promise.resolve(current === DEFAULT_PASSWORD);
+    check.then(function (ok) {
+      if (!ok) { err.textContent = 'Current password is wrong.'; return; }
+      if (next.length < 8) { err.textContent = 'New password must be at least 8 characters.'; return; }
+      if (next !== confirm) { err.textContent = 'Passwords do not match.'; return; }
+      sha256(next).then(function (h) {
+        try { localStorage.setItem(LS_PW, h); } catch (e) {}
+        document.getElementById('pwCurrent').value = '';
+        document.getElementById('pwNew').value = '';
+        document.getElementById('pwConfirm').value = '';
+        toast('Admin password updated on this device');
+      });
+    });
+  };
+
+  /* ================= overview / misc ================= */
+  function imageBytes() {
+    return Object.keys(state.images).reduce(function (sum, k) {
+      var v = state.images[k];
+      return sum + (isDataUrl(v) ? Math.round((v.length - v.indexOf(',') - 1) * 0.75) : 0);
+    }, 0);
+  }
+
+  function updateSide() {
+    var bytes = imageBytes();
+    var kb = Math.round(bytes / 1024);
+    var el = document.getElementById('sideSize');
+    if (el) el.textContent = kb + ' KB used';
+    var bar = document.getElementById('sideBar');
+    if (bar) bar.style.width = Math.min(100, Math.round((bytes / (4 * 1024 * 1024)) * 100)) + '%';
+    var ovSize = document.getElementById('ovSize');
+    if (ovSize) ovSize.textContent = kb + ' KB';
+    var ovAnn = document.getElementById('ovAnn');
+    if (ovAnn) ovAnn.textContent = state.announcements.length;
+    var ovImg = document.getElementById('ovImg');
+    if (ovImg) ovImg.textContent = Object.keys(state.images).filter(function (k) { return isDataUrl(state.images[k]); }).length;
+  }
+
+  function renderOverview() { updateSide(); }
+
+  function renderAll() {
+    renderSlots('productGrid', function (s) { return s.group === 'product'; });
+    renderSlots('imageGrid', function (s) { return true; });
+    renderAnnouncements();
+    renderPricing();
+    renderVideos();
+    renderAppearance();
+    syncJsonEditor();
+    updateSide();
+  }
+
+  /* ================= boot ================= */
+  document.addEventListener('DOMContentLoaded', function () {
+    if (sessionStorage.getItem(SS_AUTH) === '1') {
+      enterDeck();
+    } else {
+      document.getElementById('loginView').hidden = false;
+      setTimeout(function () { document.getElementById('adminPassword').focus(); }, 120);
+    }
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        saveDraft(true);
+      }
+      if (e.key === 'Escape') closeLightbox();
+    });
+  });
+})();
+</script>
+</body>
+</html>
